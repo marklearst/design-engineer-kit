@@ -1,0 +1,16 @@
+{
+  "name": "@marklearst/design-engineer-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Design Engineer specialist agents, skills, plugin manifests, and local MCP server.",
+  "author": "Mark Learst",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "check": "node mcp-server/src/cli.ts --check",
+    "test": "node --test mcp-server/test/*.test.mjs"
+  }
+}
