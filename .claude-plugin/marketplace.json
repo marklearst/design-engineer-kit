@@ -1,0 +1,19 @@
+{
+  "name": "marklearst-design-engineer-marketplace",
+  "owner": {
+    "name": "Mark Learst",
+    "url": "https://marklearst.com"
+  },
+  "metadata": {
+    "description": "Curated agents, skills, and MCP tooling for Design Engineering, Design Systems, Motion, and WCAG 2.2 AA.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "design-engineer-kit",
+      "source": "./",
+      "description": "10 specialist agents, 30 practical skills, and a local TypeScript MCP server.",
+      "category": "design-engineering"
+    }
+  ]
+}
