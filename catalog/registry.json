@@ -1,5 +1,34 @@
 {
   "version": "0.1.0",
-  "agents": [],
+  "agents": [
+    {
+      "id": "token-architect",
+      "name": "Token Architect",
+      "category": "systems",
+      "path": "agents/token-architect.md",
+      "tags": [
+        "dtcg",
+        "tokens",
+        "theming",
+        "semver",
+        "design-systems"
+      ],
+      "summary": "Reviews W3C DTCG token schemas, three-layer naming, alias chains, and breaking-change risk."
+    },
+    {
+      "id": "component-api-reviewer",
+      "name": "Component API Reviewer",
+      "category": "components",
+      "path": "agents/component-api-reviewer.md",
+      "tags": [
+        "react-19",
+        "typescript",
+        "apis",
+        "compound-components",
+        "primitives"
+      ],
+      "summary": "Audits React 19 component APIs for composability, ref forwarding, prop ergonomics, and state predictability."
+    }
+  ],
   "skills": []
 }
