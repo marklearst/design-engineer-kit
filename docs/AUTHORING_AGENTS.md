@@ -24,3 +24,11 @@ tags: [dtcg, tokens, theming, semver, design-systems]
 - `category` is one of `systems`, `components`, `accessibility`, `motion`, `craft`, `performance`, or `tooling`.
 - `tags` is a single-line list with at least three unique tags.
 
+## Body structure
+
+1. One H1 title with the human-readable agent name, for example `# Token Architect`.
+2. A short role paragraph that states scope and what the agent refuses to do.
+3. `## Core Rules` with at least three concrete rules. Include thresholds, units, or API names rather than general advice.
+4. `## Review Checklist` with at least three numbered or bulleted checks a reviewer can run in order.
+5. A closing specialist section, such as `## Output Format`, `## Spring Guardrails`, or `## Hard Budget Thresholds`. This section holds the agent's severity rubric, tables, or domain-specific limits.
+
