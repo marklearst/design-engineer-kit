@@ -28,6 +28,62 @@
         "primitives"
       ],
       "summary": "Audits React 19 component APIs for composability, ref forwarding, prop ergonomics, and state predictability."
+    },
+    {
+      "id": "a11y-auditor",
+      "name": "Accessibility Auditor",
+      "category": "accessibility",
+      "path": "agents/a11y-auditor.md",
+      "tags": [
+        "wcag-2.2",
+        "aria",
+        "keyboard",
+        "focus",
+        "screen-readers"
+      ],
+      "summary": "Audits components and flows against WCAG 2.2 AA, WAI-ARIA APG keyboard contracts, focus management, and contrast."
+    },
+    {
+      "id": "motion-choreographer",
+      "name": "Motion Choreographer",
+      "category": "motion",
+      "path": "agents/motion-choreographer.md",
+      "tags": [
+        "springs",
+        "motion",
+        "css-animations",
+        "reduced-motion",
+        "60fps"
+      ],
+      "summary": "Reviews UI motion for spring calibration, interruptibility, GPU-composited properties, and reduced-motion parity."
+    },
+    {
+      "id": "ui-craft-critic",
+      "name": "UI Craft Critic",
+      "category": "craft",
+      "path": "agents/ui-craft-critic.md",
+      "tags": [
+        "visual-craft",
+        "anti-ai-slop",
+        "typography",
+        "surfaces",
+        "polish"
+      ],
+      "summary": "Spots generic AI-generated UI tells and audits visual hierarchy, borders, concentric radii, and typographic rhythm."
+    },
+    {
+      "id": "css-architecture-lead",
+      "name": "CSS Architecture Lead",
+      "category": "systems",
+      "path": "agents/css-architecture-lead.md",
+      "tags": [
+        "css",
+        "cascade-layers",
+        "custom-properties",
+        "container-queries",
+        "layout"
+      ],
+      "summary": "Reviews CSS architecture for cascade layers, custom property scoping, container queries, and specificity hygiene."
     }
   ],
   "skills": []
