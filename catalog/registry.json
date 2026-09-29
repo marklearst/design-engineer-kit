@@ -84,6 +84,35 @@
         "layout"
       ],
       "summary": "Reviews CSS architecture for cascade layers, custom property scoping, container queries, and specificity hygiene."
+    },
+    {
+      "id": "perf-budget-guardian",
+      "name": "Perf Budget Guardian",
+      "category": "performance",
+      "path": "agents/perf-budget-guardian.md",
+      "tags": [
+        "cwv",
+        "inp",
+        "cls",
+        "lcp",
+        "bundle-size",
+        "react-perf"
+      ],
+      "summary": "Audits Core Web Vitals, INP responsiveness, bundle weight, layout shift, and React rendering bottlenecks."
+    },
+    {
+      "id": "design-to-code-bridge",
+      "name": "Design-to-Code Bridge",
+      "category": "systems",
+      "path": "agents/design-to-code-bridge.md",
+      "tags": [
+        "figma",
+        "variables",
+        "handoff",
+        "parity",
+        "design-systems"
+      ],
+      "summary": "Checks Figma Variables and component specs against code tokens and React props to eliminate design-code drift."
     }
   ],
   "skills": []

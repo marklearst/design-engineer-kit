@@ -7,6 +7,15 @@
     "url": "https://marklearst.com"
   },
   "license": "MIT",
-  "agents": [],
+  "agents": [
+    "./agents/token-architect.md",
+    "./agents/component-api-reviewer.md",
+    "./agents/a11y-auditor.md",
+    "./agents/motion-choreographer.md",
+    "./agents/ui-craft-critic.md",
+    "./agents/css-architecture-lead.md",
+    "./agents/perf-budget-guardian.md",
+    "./agents/design-to-code-bridge.md"
+  ],
   "skills": []
 }
