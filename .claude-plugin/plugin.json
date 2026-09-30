@@ -15,7 +15,9 @@
     "./agents/ui-craft-critic.md",
     "./agents/css-architecture-lead.md",
     "./agents/perf-budget-guardian.md",
-    "./agents/design-to-code-bridge.md"
+    "./agents/design-to-code-bridge.md",
+    "./agents/codemod-migration-engineer.md",
+    "./agents/storybook-docs-editor.md"
   ],
   "skills": []
 }

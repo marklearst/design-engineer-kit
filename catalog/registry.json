@@ -113,6 +113,34 @@
         "design-systems"
       ],
       "summary": "Checks Figma Variables and component specs against code tokens and React props to eliminate design-code drift."
+    },
+    {
+      "id": "codemod-migration-engineer",
+      "name": "Codemod Migration Engineer",
+      "category": "tooling",
+      "path": "agents/codemod-migration-engineer.md",
+      "tags": [
+        "codemods",
+        "ast",
+        "migrations",
+        "semver",
+        "deprecations"
+      ],
+      "summary": "Designs AST-based codemods, deprecation plans, and SemVer migration guides for design system upgrades."
+    },
+    {
+      "id": "storybook-docs-editor",
+      "name": "Storybook Docs Editor",
+      "category": "tooling",
+      "path": "agents/storybook-docs-editor.md",
+      "tags": [
+        "storybook",
+        "documentation",
+        "testing",
+        "a11y",
+        "components"
+      ],
+      "summary": "Reviews Storybook stories, interaction play functions, prop documentation, and live accessibility checks."
     }
   ],
   "skills": []
