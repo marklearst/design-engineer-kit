@@ -81,3 +81,10 @@ test("agent tags are non-empty, unique, and use tag-safe characters", () => {
   }
 });
 
+test("agent ids are unique across agents/ and registry agent records", () => {
+  const ids = listAgents().map((a) => a.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate agent files");
+  const registryIds = loadRegistry().agents.map((a) => a.id);
+  assert.equal(new Set(registryIds).size, registryIds.length, "duplicate agent ids in registry");
+});
+
