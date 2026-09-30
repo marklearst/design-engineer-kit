@@ -55,3 +55,10 @@ test("every agent file opens with valid frontmatter containing the required keys
   }
 });
 
+test("agent frontmatter name matches the file slug and uses kebab-case", () => {
+  for (const agent of listAgents()) {
+    assert.equal(agent.data.name, agent.id, `${agent.relPath}: name "${agent.data.name}" should equal file slug`);
+    assert.match(agent.id, SLUG_PATTERN, `${agent.relPath}: slug is not kebab-case`);
+  }
+});
+
