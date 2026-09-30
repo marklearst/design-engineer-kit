@@ -39,3 +39,19 @@ test("frontmatter reader rejects files without a closed frontmatter block", () =
   assert.deepEqual(emptyTags.data.tags, []);
 });
 
+test("every agent file opens with valid frontmatter containing the required keys", () => {
+  const agents = listAgents();
+  assert.ok(agents.length > 0, "expected at least one agent");
+  for (const agent of agents) {
+    assert.equal(agent.ok, true, `${agent.relPath}: ${agent.error}`);
+    for (const key of REQUIRED_KEYS) {
+      assert.ok(agent.keys.includes(key), `${agent.relPath}: missing frontmatter "${key}"`);
+    }
+    assert.deepEqual(
+      agent.keys.filter((k) => !REQUIRED_KEYS.includes(k)),
+      [],
+      `${agent.relPath}: unexpected frontmatter keys`
+    );
+  }
+});
+
