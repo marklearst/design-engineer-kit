@@ -71,3 +71,13 @@ test("agent descriptions are specific sentences and categories are known", () =>
   }
 });
 
+test("agent tags are non-empty, unique, and use tag-safe characters", () => {
+  for (const agent of listAgents()) {
+    const tags = agent.data.tags;
+    assert.ok(Array.isArray(tags), `${agent.relPath}: tags must be a list`);
+    assert.ok(tags.length >= 3, `${agent.relPath}: expected at least 3 tags`);
+    assert.equal(new Set(tags).size, tags.length, `${agent.relPath}: duplicate tags`);
+    for (const tag of tags) assert.match(tag, TAG_PATTERN, `${agent.relPath}: malformed tag "${tag}"`);
+  }
+});
+
