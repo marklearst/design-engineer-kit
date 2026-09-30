@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  listAgents,
+  listSkills,
+  loadRegistry,
+  readMarkdown,
+  headings,
+  sectionLines,
+  listItems,
+  markdownReferences,
+  exists,
+  TAG_PATTERN,
+  SLUG_PATTERN
+} from "./helpers/markdown.mjs";
+
+const REQUIRED_KEYS = ["name", "description", "category", "tags"];
+const AGENT_CATEGORIES = new Set(["systems", "components", "accessibility", "motion", "craft", "performance", "tooling"]);
+
+test("frontmatter reader parses scalars, quoted list items, and dotted tags", () => {
+  const sample = readMarkdown("test/fixtures/frontmatter/valid-agent.md");
+  assert.equal(sample.ok, true);
+  assert.equal(sample.data.name, "sample-agent");
+  assert.deepEqual(sample.data.tags, ["tokens", "quoted-tag", "wcag-2.2"]);
+  assert.match(sample.body, /^# Sample Agent/);
+});
+
+test("frontmatter reader rejects files without a closed frontmatter block", () => {
+  const missingClose = readMarkdown("test/fixtures/frontmatter/missing-closing-fence.md");
+  assert.equal(missingClose.ok, false);
+  assert.match(missingClose.error, /closing frontmatter fence/);
+
+  const none = readMarkdown("test/fixtures/frontmatter/no-frontmatter.md");
+  assert.equal(none.ok, false);
+  assert.match(none.error, /opening frontmatter fence/);
+
+  const emptyTags = readMarkdown("test/fixtures/frontmatter/empty-tags.md");
+  assert.equal(emptyTags.ok, true);
+  assert.deepEqual(emptyTags.data.tags, []);
+});
+
