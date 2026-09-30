@@ -62,3 +62,12 @@ test("agent frontmatter name matches the file slug and uses kebab-case", () => {
   }
 });
 
+test("agent descriptions are specific sentences and categories are known", () => {
+  for (const agent of listAgents()) {
+    const description = String(agent.data.description ?? "");
+    assert.ok(description.length >= 40, `${agent.relPath}: description is too short to be useful`);
+    assert.ok(description.length <= 200, `${agent.relPath}: description is too long for catalog listings`);
+    assert.ok(AGENT_CATEGORIES.has(agent.data.category), `${agent.relPath}: unknown category "${agent.data.category}"`);
+  }
+});
+
