@@ -32,3 +32,18 @@ tags: [dtcg, tokens, theming, semver, design-systems]
 4. `## Review Checklist` with at least three numbered or bulleted checks a reviewer can run in order.
 5. A closing specialist section, such as `## Output Format`, `## Spring Guardrails`, or `## Hard Budget Thresholds`. This section holds the agent's severity rubric, tables, or domain-specific limits.
 
+## Registering a new agent
+
+After the file is written, add it in three places:
+
+- `catalog/registry.json`: add a record with `id`, `name`, `category`, `path`, `tags`, and `summary`. Keep `tags` and `summary` identical to the frontmatter.
+- `.claude-plugin/plugin.json`: add `./agents/<agent-id>.md` to `agents`.
+- `.claude-plugin/marketplace.json`: update `agentCount` if the total changes.
+
+Then run:
+
+```bash
+npm run check
+npm run test:agents
+```
+
