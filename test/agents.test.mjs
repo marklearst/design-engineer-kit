@@ -109,3 +109,15 @@ test("agent Core Rules and Review Checklist sections contain concrete list items
   }
 });
 
+test("agent prompts are complete: role paragraph followed by substantial guidance", () => {
+  for (const agent of listAgents()) {
+    assert.ok(agent.body.length >= 600, agent.relPath + ": prompt body is too short (" + agent.body.length + " chars)");
+    const lines = agent.body.split("\n");
+    const h1 = lines.findIndex((l) => /^# /.test(l));
+    const firstSection = lines.findIndex((l) => /^## /.test(l));
+    const role = lines.slice(h1 + 1, firstSection).join(" ").trim();
+    assert.ok(role.length >= 80, agent.relPath + ": role paragraph before the first section is too thin");
+    assert.equal(lines[firstSection].trim(), "## Core Rules", agent.relPath + ": Core Rules should be the first section");
+  }
+});
+
