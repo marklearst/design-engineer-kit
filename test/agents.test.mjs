@@ -88,3 +88,15 @@ test("agent ids are unique across agents/ and registry agent records", () => {
   assert.equal(new Set(registryIds).size, registryIds.length, "duplicate agent ids in registry");
 });
 
+test("every agent starts with one H1 title and defines Core Rules and Review Checklist", () => {
+  for (const agent of listAgents()) {
+    const hs = headings(agent.body);
+    const h1 = hs.filter((h) => h.level === 1);
+    assert.equal(h1.length, 1, `${agent.relPath}: expected exactly one H1`);
+    assert.equal(hs[0]?.level, 1, `${agent.relPath}: body should start with its H1 title`);
+    const titles = hs.filter((h) => h.level === 2).map((h) => h.text);
+    assert.ok(titles.includes("Core Rules"), `${agent.relPath}: missing ## Core Rules`);
+    assert.ok(titles.includes("Review Checklist"), `${agent.relPath}: missing ## Review Checklist`);
+  }
+});
+
