@@ -47,3 +47,8 @@ npm run check
 npm run test:agents
 ```
 
+## Review bar
+
+- Rules cite exact values (contrast ratios, milliseconds, pixel targets, spring constants).
+- Checklists are ordered the way a reviewer would actually inspect a PR.
+- No marketing language, filler introductions, or motivational closings.
