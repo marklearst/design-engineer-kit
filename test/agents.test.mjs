@@ -100,3 +100,12 @@ test("every agent starts with one H1 title and defines Core Rules and Review Che
   }
 });
 
+test("agent Core Rules and Review Checklist sections contain concrete list items", () => {
+  for (const agent of listAgents()) {
+    const rules = listItems(sectionLines(agent.body, "Core Rules"));
+    const checklist = listItems(sectionLines(agent.body, "Review Checklist"));
+    assert.ok(rules.length >= 3, `${agent.relPath}: Core Rules should list at least 3 rules`);
+    assert.ok(checklist.length >= 3, `${agent.relPath}: Review Checklist should list at least 3 checks`);
+  }
+});
+
