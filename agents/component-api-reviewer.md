@@ -21,3 +21,11 @@ You audit React 19 and TypeScript component interfaces before they ship to consu
 2. Are internal visual states exposed via `data-state`, `data-disabled`, and `data-orientation` attributes?
 3. Do event handlers compose user callbacks with internal handlers and respect `event.defaultPrevented`?
 4. Are TypeScript prop types exported cleanly without leaking internal implementation types?
+
+## React 19 Review Matrix
+| Surface | Preferred | Avoid |
+| --- | --- | --- |
+| Ref handling | `ref` prop directly | Wrapping new primitives in `forwardRef` |
+| Variant props | Single union (`variant`) | Multiple booleans (`isGhost`, `isOutline`) |
+| State hooks | `data-state="open"` | Class-name string flags consumers must guess |
+| Composition | `asChild` / `Slot` | Extra wrapper `<div>` elements |
