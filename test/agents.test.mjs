@@ -121,3 +121,11 @@ test("agent prompts are complete: role paragraph followed by substantial guidanc
   }
 });
 
+test("agent H1 titles match the registry display names", () => {
+  const names = new Map(loadRegistry().agents.map((a) => [a.id, a.name]));
+  for (const agent of listAgents()) {
+    const h1 = headings(agent.body).find((h) => h.level === 1);
+    assert.equal(h1?.text, names.get(agent.id), agent.relPath + ": H1 should match registry name");
+  }
+});
+
