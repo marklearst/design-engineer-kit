@@ -129,3 +129,13 @@ test("agent H1 titles match the registry display names", () => {
   }
 });
 
+test("agent markdown has no trailing whitespace or tab indentation", () => {
+  for (const agent of listAgents()) {
+    const lines = agent.raw.split("\n");
+    lines.forEach((line, i) => {
+      assert.doesNotMatch(line, / +$/, agent.relPath + ":" + (i + 1) + ": trailing whitespace");
+      assert.doesNotMatch(line, /\t/, agent.relPath + ":" + (i + 1) + ": tab character");
+    });
+  }
+});
+
