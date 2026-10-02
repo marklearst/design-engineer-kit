@@ -20,3 +20,18 @@ skills/           30 focused skills (one SKILL.md per directory)
 catalog/          Structured registry index and JSON schema
 mcp-server/       Stdio MCP server and registry validator CLI
 ```
+
+## Specialist Agents (10)
+
+| Agent | Category | Focus |
+| --- | --- | --- |
+| `token-architect` | systems | W3C DTCG 3-layer governance and breaking-change review |
+| `component-api-reviewer` | components | React 19 compound APIs, refs, and data-attribute state |
+| `a11y-auditor` | accessibility | WCAG 2.2 AA, WAI-ARIA APG keyboard contracts, and focus |
+| `motion-choreographer` | motion | Spring physics, interruptibility, and reduced motion |
+| `ui-craft-critic` | craft | Anti-AI-slop audit, concentric radii, and visual hierarchy |
+| `css-architecture-lead` | systems | Cascade layers, container queries, and specificity hygiene |
+| `perf-budget-guardian` | performance | Core Web Vitals, INP, CLS, and client bundle budgets |
+| `design-to-code-bridge` | systems | Figma Variables and component parity with code |
+| `codemod-migration-engineer` | tooling | AST codemods, SemVer deprecations, and migration guides |
+| `storybook-docs-editor` | tooling | Stories, play-function interaction tests, and live a11y |

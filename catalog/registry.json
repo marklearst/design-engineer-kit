@@ -1,5 +1,147 @@
 {
   "version": "0.1.0",
-  "agents": [],
+  "agents": [
+    {
+      "id": "token-architect",
+      "name": "Token Architect",
+      "category": "systems",
+      "path": "agents/token-architect.md",
+      "tags": [
+        "dtcg",
+        "tokens",
+        "theming",
+        "semver",
+        "design-systems"
+      ],
+      "summary": "Reviews W3C DTCG token schemas, three-layer naming, alias chains, and breaking-change risk."
+    },
+    {
+      "id": "component-api-reviewer",
+      "name": "Component API Reviewer",
+      "category": "components",
+      "path": "agents/component-api-reviewer.md",
+      "tags": [
+        "react-19",
+        "typescript",
+        "apis",
+        "compound-components",
+        "primitives"
+      ],
+      "summary": "Audits React 19 component APIs for composability, ref forwarding, prop ergonomics, and state predictability."
+    },
+    {
+      "id": "a11y-auditor",
+      "name": "Accessibility Auditor",
+      "category": "accessibility",
+      "path": "agents/a11y-auditor.md",
+      "tags": [
+        "wcag-2.2",
+        "aria",
+        "keyboard",
+        "focus",
+        "screen-readers"
+      ],
+      "summary": "Audits components and flows against WCAG 2.2 AA, WAI-ARIA APG keyboard contracts, focus management, and contrast."
+    },
+    {
+      "id": "motion-choreographer",
+      "name": "Motion Choreographer",
+      "category": "motion",
+      "path": "agents/motion-choreographer.md",
+      "tags": [
+        "springs",
+        "motion",
+        "css-animations",
+        "reduced-motion",
+        "60fps"
+      ],
+      "summary": "Reviews UI motion for spring calibration, interruptibility, GPU-composited properties, and reduced-motion parity."
+    },
+    {
+      "id": "ui-craft-critic",
+      "name": "UI Craft Critic",
+      "category": "craft",
+      "path": "agents/ui-craft-critic.md",
+      "tags": [
+        "visual-craft",
+        "anti-ai-slop",
+        "typography",
+        "surfaces",
+        "polish"
+      ],
+      "summary": "Spots generic AI-generated UI tells and audits visual hierarchy, borders, concentric radii, and typographic rhythm."
+    },
+    {
+      "id": "css-architecture-lead",
+      "name": "CSS Architecture Lead",
+      "category": "systems",
+      "path": "agents/css-architecture-lead.md",
+      "tags": [
+        "css",
+        "cascade-layers",
+        "custom-properties",
+        "container-queries",
+        "layout"
+      ],
+      "summary": "Reviews CSS architecture for cascade layers, custom property scoping, container queries, and specificity hygiene."
+    },
+    {
+      "id": "perf-budget-guardian",
+      "name": "Perf Budget Guardian",
+      "category": "performance",
+      "path": "agents/perf-budget-guardian.md",
+      "tags": [
+        "cwv",
+        "inp",
+        "cls",
+        "lcp",
+        "bundle-size",
+        "react-perf"
+      ],
+      "summary": "Audits Core Web Vitals, INP responsiveness, bundle weight, layout shift, and React rendering bottlenecks."
+    },
+    {
+      "id": "design-to-code-bridge",
+      "name": "Design-to-Code Bridge",
+      "category": "systems",
+      "path": "agents/design-to-code-bridge.md",
+      "tags": [
+        "figma",
+        "variables",
+        "handoff",
+        "parity",
+        "design-systems"
+      ],
+      "summary": "Checks Figma Variables and component specs against code tokens and React props to eliminate design-code drift."
+    },
+    {
+      "id": "codemod-migration-engineer",
+      "name": "Codemod Migration Engineer",
+      "category": "tooling",
+      "path": "agents/codemod-migration-engineer.md",
+      "tags": [
+        "codemods",
+        "ast",
+        "migrations",
+        "semver",
+        "deprecations"
+      ],
+      "summary": "Designs AST-based codemods, deprecation plans, and SemVer migration guides for design system upgrades."
+    },
+    {
+      "id": "storybook-docs-editor",
+      "name": "Storybook Docs Editor",
+      "category": "tooling",
+      "path": "agents/storybook-docs-editor.md",
+      "tags": [
+        "storybook",
+        "documentation",
+        "testing",
+        "a11y",
+        "components"
+      ],
+      "summary": "Reviews Storybook stories, interaction play functions, prop documentation, and live accessibility checks."
+    }
+  ],
   "skills": []
 }
