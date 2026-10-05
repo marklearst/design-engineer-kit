@@ -14,3 +14,19 @@ Skills live in `skills/<skill-id>/SKILL.md`. Each skill covers one repeatable De
 
 Each category has its own test suite (`test/skills-<category>.test.mjs`), and `npm run test:skills` runs all five.
 
+## Frontmatter
+
+```yaml
+---
+name: dtcg-token-layering
+description: Structure W3C DTCG tokens across primitive, semantic, and component layers without leaking raw values.
+category: tokens-and-systems
+tags: [dtcg, tokens, architecture, aliases]
+---
+```
+
+- `name` equals the directory slug.
+- `description` is 40 to 200 characters and matches the registry `summary`.
+- `category` is one of the five categories above.
+- `tags` lists at least three unique tags.
+
