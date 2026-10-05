@@ -143,5 +143,32 @@
       "summary": "Reviews Storybook stories, interaction play functions, prop documentation, and live accessibility checks."
     }
   ],
-  "skills": []
+  "skills": [
+    {
+      "id": "dtcg-token-layering",
+      "name": "DTCG Token Layering",
+      "category": "tokens-and-systems",
+      "path": "skills/dtcg-token-layering/SKILL.md",
+      "tags": [
+        "dtcg",
+        "tokens",
+        "architecture",
+        "aliases"
+      ],
+      "summary": "Structure W3C DTCG tokens across primitive, semantic, and component layers without leaking raw values."
+    },
+    {
+      "id": "semantic-color-roles",
+      "name": "Semantic Color Roles",
+      "category": "tokens-and-systems",
+      "path": "skills/semantic-color-roles/SKILL.md",
+      "tags": [
+        "color",
+        "oklch",
+        "contrast",
+        "dark-mode"
+      ],
+      "summary": "Name color tokens by UI role (surface, text, border, accent, status) with verified contrast pairs."
+    }
+  ]
 }
