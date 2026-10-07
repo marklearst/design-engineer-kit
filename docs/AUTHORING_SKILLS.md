@@ -30,3 +30,12 @@ tags: [dtcg, tokens, architecture, aliases]
 - `category` is one of the five categories above.
 - `tags` lists at least three unique tags.
 
+## Required sections
+
+1. One H1 title.
+2. `## When to use` explaining the trigger for reaching for the skill.
+3. `## Rules` with at least three numbered or bulleted rules.
+4. `## Verification` with at least one concrete check.
+
+Most skills add a supplemental section after Verification, such as a preset table, a CSS pattern, or a paired agent. Every skill needs at least one concrete example: a fenced code block, a table, or a supplemental reference section.
+
