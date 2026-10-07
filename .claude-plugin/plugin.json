@@ -19,5 +19,12 @@
     "./agents/codemod-migration-engineer.md",
     "./agents/storybook-docs-editor.md"
   ],
-  "skills": []
+  "skills": [
+    "./skills/dtcg-token-layering",
+    "./skills/semantic-color-roles",
+    "./skills/concentric-border-radii",
+    "./skills/type-scale-rhythm",
+    "./skills/token-breaking-change-diff",
+    "./skills/multi-brand-theming"
+  ]
 }
