@@ -169,6 +169,58 @@
         "dark-mode"
       ],
       "summary": "Name color tokens by UI role (surface, text, border, accent, status) with verified contrast pairs."
+    },
+    {
+      "id": "concentric-border-radii",
+      "name": "Concentric Border Radii",
+      "category": "tokens-and-systems",
+      "path": "skills/concentric-border-radii/SKILL.md",
+      "tags": [
+        "border-radius",
+        "geometry",
+        "tokens",
+        "css"
+      ],
+      "summary": "Compute nested container radii mathematically so inner and outer curves stay visually parallel."
+    },
+    {
+      "id": "type-scale-rhythm",
+      "name": "Type Scale Rhythm",
+      "category": "tokens-and-systems",
+      "path": "skills/type-scale-rhythm/SKILL.md",
+      "tags": [
+        "typography",
+        "fluid-type",
+        "line-height",
+        "tokens"
+      ],
+      "summary": "Define restrained typographic scales with paired line-height, tracking, and tabular numerals."
+    },
+    {
+      "id": "token-breaking-change-diff",
+      "name": "Token Breaking-Change Diff",
+      "category": "tokens-and-systems",
+      "path": "skills/token-breaking-change-diff/SKILL.md",
+      "tags": [
+        "dtcg",
+        "semver",
+        "ci",
+        "breaking-changes"
+      ],
+      "summary": "Classify token diffs into patch, minor, and major SemVer impacts before releasing design system updates."
+    },
+    {
+      "id": "multi-brand-theming",
+      "name": "Multi-Brand Theming",
+      "category": "tokens-and-systems",
+      "path": "skills/multi-brand-theming/SKILL.md",
+      "tags": [
+        "theming",
+        "brands",
+        "css-variables",
+        "tokens"
+      ],
+      "summary": "Support multiple brands and color modes from one component codebase via semantic token overrides."
     }
   ]
 }
