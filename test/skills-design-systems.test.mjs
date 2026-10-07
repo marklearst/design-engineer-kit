@@ -38,3 +38,10 @@ test(LABEL + ": frontmatter name matches the directory slug and uses kebab-case"
   }
 });
 
+test(LABEL + ": descriptions are specific and within catalog length limits", () => {
+  for (const skill of inCategory()) {
+    const description = String(skill.data.description ?? "");
+    assert.ok(description.length >= 40 && description.length <= 200, skill.relPath + ": description length " + description.length + " outside 40-200");
+  }
+});
+
