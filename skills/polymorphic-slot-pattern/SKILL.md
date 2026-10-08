@@ -18,3 +18,8 @@ Use when a styled primitive (Button, Trigger, MenuItem) must render as a router 
 
 ## Verification
 - Render `<Button asChild><a href="/docs">Docs</a></Button>` and confirm only one `<a>` node exists in the DOM with both refs attached.
+
+## Edge Cases to Test
+- Child defines its own `onClick` that calls `e.preventDefault()`: parent handler must respect it.
+- Both parent and child pass `ref`: verify both receive the mounted DOM node and clean up on unmount.
+- Child is a React 19 function component accepting `ref` as a prop: avoid reading deprecated `element.ref` warnings.
