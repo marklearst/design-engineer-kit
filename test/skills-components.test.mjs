@@ -30,3 +30,11 @@ test(LABEL + ": frontmatter has exactly name, description, category, and tags", 
   }
 });
 
+test(LABEL + ": frontmatter name matches the directory slug and uses kebab-case", () => {
+  for (const skill of inCategory()) {
+    assert.equal(skill.data.name, skill.id, skill.relPath + ": name should equal directory slug");
+    assert.match(skill.id, SLUG_PATTERN, skill.relPath + ": slug is not kebab-case");
+    assert.equal(skill.data.category, CATEGORY);
+  }
+});
+
