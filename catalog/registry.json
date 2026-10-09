@@ -221,6 +221,45 @@
         "tokens"
       ],
       "summary": "Support multiple brands and color modes from one component codebase via semantic token overrides."
+    },
+    {
+      "id": "compound-component-api",
+      "name": "Compound Component API",
+      "category": "components-and-react",
+      "path": "skills/compound-component-api/SKILL.md",
+      "tags": [
+        "react-19",
+        "compound-components",
+        "context",
+        "apis"
+      ],
+      "summary": "Design composable multi-part React primitives using scoped Context instead of monolithic config props."
+    },
+    {
+      "id": "polymorphic-slot-pattern",
+      "name": "Polymorphic Slot Pattern",
+      "category": "components-and-react",
+      "path": "skills/polymorphic-slot-pattern/SKILL.md",
+      "tags": [
+        "react-19",
+        "slot",
+        "asChild",
+        "composition"
+      ],
+      "summary": "Merge props, refs, event handlers, and classNames cleanly via Slot/asChild without wrapper DOM nodes."
+    },
+    {
+      "id": "controlled-uncontrolled-state",
+      "name": "Controlled & Uncontrolled State",
+      "category": "components-and-react",
+      "path": "skills/controlled-uncontrolled-state/SKILL.md",
+      "tags": [
+        "react-19",
+        "state",
+        "hooks",
+        "primitives"
+      ],
+      "summary": "Support both controlled (value/onChange) and uncontrolled (defaultValue) modes in stateful primitives."
     }
   ]
 }
