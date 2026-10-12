@@ -260,6 +260,33 @@
         "primitives"
       ],
       "summary": "Support both controlled (value/onChange) and uncontrolled (defaultValue) modes in stateful primitives."
+    },
+    {
+      "id": "accessible-dialog-drawer",
+      "name": "Accessible Dialog & Drawer",
+      "category": "components-and-react",
+      "path": "skills/accessible-dialog-drawer/SKILL.md",
+      "tags": [
+        "dialog",
+        "drawer",
+        "focus-trap",
+        "a11y",
+        "aria"
+      ],
+      "summary": "Build modal dialogs and drawers with native top-layer semantics, focus return, scroll lock, and Escape handling."
+    },
+    {
+      "id": "command-palette-ergonomics",
+      "name": "Command Palette Ergonomics",
+      "category": "components-and-react",
+      "path": "skills/command-palette-ergonomics/SKILL.md",
+      "tags": [
+        "cmd-k",
+        "combobox",
+        "keyboard",
+        "search"
+      ],
+      "summary": "Build zero-latency Cmd+K command palettes with fuzzy ranking, keyboard navigation, and accessible combobox roles."
     }
   ]
 }
