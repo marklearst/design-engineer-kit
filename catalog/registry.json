@@ -221,6 +221,85 @@
         "tokens"
       ],
       "summary": "Support multiple brands and color modes from one component codebase via semantic token overrides."
+    },
+    {
+      "id": "compound-component-api",
+      "name": "Compound Component API",
+      "category": "components-and-react",
+      "path": "skills/compound-component-api/SKILL.md",
+      "tags": [
+        "react-19",
+        "compound-components",
+        "context",
+        "apis"
+      ],
+      "summary": "Design composable multi-part React primitives using scoped Context instead of monolithic config props."
+    },
+    {
+      "id": "polymorphic-slot-pattern",
+      "name": "Polymorphic Slot Pattern",
+      "category": "components-and-react",
+      "path": "skills/polymorphic-slot-pattern/SKILL.md",
+      "tags": [
+        "react-19",
+        "slot",
+        "asChild",
+        "composition"
+      ],
+      "summary": "Merge props, refs, event handlers, and classNames cleanly via Slot/asChild without wrapper DOM nodes."
+    },
+    {
+      "id": "controlled-uncontrolled-state",
+      "name": "Controlled & Uncontrolled State",
+      "category": "components-and-react",
+      "path": "skills/controlled-uncontrolled-state/SKILL.md",
+      "tags": [
+        "react-19",
+        "state",
+        "hooks",
+        "primitives"
+      ],
+      "summary": "Support both controlled (value/onChange) and uncontrolled (defaultValue) modes in stateful primitives."
+    },
+    {
+      "id": "accessible-dialog-drawer",
+      "name": "Accessible Dialog & Drawer",
+      "category": "components-and-react",
+      "path": "skills/accessible-dialog-drawer/SKILL.md",
+      "tags": [
+        "dialog",
+        "drawer",
+        "focus-trap",
+        "a11y",
+        "aria"
+      ],
+      "summary": "Build modal dialogs and drawers with native top-layer semantics, focus return, scroll lock, and Escape handling."
+    },
+    {
+      "id": "command-palette-ergonomics",
+      "name": "Command Palette Ergonomics",
+      "category": "components-and-react",
+      "path": "skills/command-palette-ergonomics/SKILL.md",
+      "tags": [
+        "cmd-k",
+        "combobox",
+        "keyboard",
+        "search"
+      ],
+      "summary": "Build zero-latency Cmd+K command palettes with fuzzy ranking, keyboard navigation, and accessible combobox roles."
+    },
+    {
+      "id": "dense-data-table-ux",
+      "name": "Dense Data Table UX",
+      "category": "components-and-react",
+      "path": "skills/dense-data-table-ux/SKILL.md",
+      "tags": [
+        "tables",
+        "data-grid",
+        "keyboard",
+        "bulk-actions"
+      ],
+      "summary": "Design high-density product tables with sticky headers, tabular numerals, bulk triage, and predictable sorting."
     }
   ]
 }

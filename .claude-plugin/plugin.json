@@ -25,6 +25,12 @@
     "./skills/concentric-border-radii",
     "./skills/type-scale-rhythm",
     "./skills/token-breaking-change-diff",
-    "./skills/multi-brand-theming"
+    "./skills/multi-brand-theming",
+    "./skills/compound-component-api",
+    "./skills/polymorphic-slot-pattern",
+    "./skills/controlled-uncontrolled-state",
+    "./skills/accessible-dialog-drawer",
+    "./skills/command-palette-ergonomics",
+    "./skills/dense-data-table-ux"
   ]
 }
