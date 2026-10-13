@@ -18,3 +18,13 @@ Use for review queues, audit logs, feature flag lists, billing tables, and analy
 
 ## Verification
 - Test with 500+ rows, long 80-char cell strings, and narrow 1024px viewports; verify zero horizontal page overflow.
+
+## Keyboard Triage Matrix
+| Key | Action |
+| --- | --- |
+| `J` / `ArrowDown` | Move active row down |
+| `K` / `ArrowUp` | Move active row up |
+| `X` / `Space` | Toggle row selection |
+| `Shift+Click` | Select contiguous range |
+| `Enter` | Open active row detail drawer |
+| `Escape` | Clear selection or close detail drawer |
