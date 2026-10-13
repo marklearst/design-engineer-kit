@@ -39,3 +39,7 @@ tags: [dtcg, tokens, architecture, aliases]
 
 Most skills add a supplemental section after Verification, such as a preset table, a CSS pattern, or a paired agent. Every skill needs at least one concrete example: a fenced code block, a table, or a supplemental reference section.
 
+## Cross-references
+
+When a skill pairs with a specialist agent, link it as `agents/<agent-id>.md` under `## Paired Agent`. The agent tests confirm every referenced file exists.
+
