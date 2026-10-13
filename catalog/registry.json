@@ -287,6 +287,19 @@
         "search"
       ],
       "summary": "Build zero-latency Cmd+K command palettes with fuzzy ranking, keyboard navigation, and accessible combobox roles."
+    },
+    {
+      "id": "dense-data-table-ux",
+      "name": "Dense Data Table UX",
+      "category": "components-and-react",
+      "path": "skills/dense-data-table-ux/SKILL.md",
+      "tags": [
+        "tables",
+        "data-grid",
+        "keyboard",
+        "bulk-actions"
+      ],
+      "summary": "Design high-density product tables with sticky headers, tabular numerals, bulk triage, and predictable sorting."
     }
   ]
 }
