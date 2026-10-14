@@ -18,3 +18,11 @@ Use for bottom sheets, swipe-to-dismiss toasts, compare sliders, and draggable s
 
 ## Verification
 - Flick fast and release early; confirm the projection lands on the expected snap detent.
+
+## Velocity Projection Formula
+Project where a flick would come to rest under friction before choosing the nearest snap detent:
+```ts
+export function projectLanding(position: number, velocityPxPerMs: number, deceleration = 0.998): number {
+  return position + (velocityPxPerMs * deceleration) / (1 - deceleration);
+}
+```
