@@ -300,6 +300,58 @@
         "bulk-actions"
       ],
       "summary": "Design high-density product tables with sticky headers, tabular numerals, bulk triage, and predictable sorting."
+    },
+    {
+      "id": "spring-physics-calibration",
+      "name": "Spring Physics Calibration",
+      "category": "motion-and-interaction",
+      "path": "skills/spring-physics-calibration/SKILL.md",
+      "tags": [
+        "springs",
+        "physics",
+        "motion",
+        "transitions"
+      ],
+      "summary": "Tune spring stiffness, damping, and mass per interaction weight instead of using one default curve everywhere."
+    },
+    {
+      "id": "interruptible-gesture-motion",
+      "name": "Interruptible Gesture Motion",
+      "category": "motion-and-interaction",
+      "path": "skills/interruptible-gesture-motion/SKILL.md",
+      "tags": [
+        "gestures",
+        "pointer-events",
+        "drag",
+        "rubber-band"
+      ],
+      "summary": "Build 1:1 pointer-tracked drags with velocity-preserving spring release and rubber-band resistance."
+    },
+    {
+      "id": "scroll-linked-edge-fades",
+      "name": "Scroll-Linked Edge Fades",
+      "category": "motion-and-interaction",
+      "path": "skills/scroll-linked-edge-fades/SKILL.md",
+      "tags": [
+        "scroll",
+        "mask-image",
+        "sticky",
+        "css"
+      ],
+      "summary": "Add scroll-ramped edge fades and sticky header blurs that appear only when content actually overflows."
+    },
+    {
+      "id": "layout-morph-no-reflow",
+      "name": "Layout Morph Without Reflow",
+      "category": "motion-and-interaction",
+      "path": "skills/layout-morph-no-reflow/SKILL.md",
+      "tags": [
+        "layout-animation",
+        "flip",
+        "clip-path",
+        "performance"
+      ],
+      "summary": "Morph expandable cards, tabs, and popovers smoothly without text re-wrapping or layout thrash."
     }
   ]
 }
