@@ -45,3 +45,18 @@ test(LABEL + ": descriptions are specific and within catalog length limits", () 
   }
 });
 
+test(LABEL + ": headings include one H1 followed by When to use, Rules, and Verification", () => {
+  for (const skill of inCategory()) {
+    const hs = headings(skill.body);
+    assert.equal(hs[0]?.level, 1, skill.relPath + ": body should start with an H1");
+    assert.equal(hs.filter((h) => h.level === 1).length, 1, skill.relPath + ": expected exactly one H1");
+    const sections = hs.filter((h) => h.level === 2).map((h) => h.text);
+    for (const required of ["When to use", "Rules", "Verification"]) {
+      assert.ok(sections.includes(required), skill.relPath + ": missing ## " + required);
+    }
+    assert.ok(sections.indexOf("When to use") < sections.indexOf("Rules"), skill.relPath + ": When to use should precede Rules");
+    assert.ok(sections.indexOf("Rules") < sections.indexOf("Verification"), skill.relPath + ": Rules should precede Verification");
+    assert.equal(new Set(sections).size, sections.length, skill.relPath + ": duplicate section headings");
+  }
+});
+
