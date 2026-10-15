@@ -43,3 +43,10 @@ Most skills add a supplemental section after Verification, such as a preset tabl
 
 When a skill pairs with a specialist agent, link it as `agents/<agent-id>.md` under `## Paired Agent`. The agent tests confirm every referenced file exists.
 
+## Registering a new skill
+
+- Add the skill record to `catalog/registry.json`.
+- Add `./skills/<skill-id>` to `skills` in `.claude-plugin/plugin.json`.
+- Update `skillCount` in `.claude-plugin/marketplace.json` and the README index if totals change.
+
+Then run `npm run check` and `npm run test:skills`.
