@@ -352,6 +352,32 @@
         "performance"
       ],
       "summary": "Morph expandable cards, tabs, and popovers smoothly without text re-wrapping or layout thrash."
+    },
+    {
+      "id": "reduced-motion-parity",
+      "name": "Reduced-Motion Parity",
+      "category": "motion-and-interaction",
+      "path": "skills/reduced-motion-parity/SKILL.md",
+      "tags": [
+        "reduced-motion",
+        "a11y",
+        "css",
+        "motion"
+      ],
+      "summary": "Preserve spatial clarity and instant feedback when prefers-reduced-motion: reduce is active."
+    },
+    {
+      "id": "tactile-hit-targets",
+      "name": "Tactile Hit Targets",
+      "category": "motion-and-interaction",
+      "path": "skills/tactile-hit-targets/SKILL.md",
+      "tags": [
+        "hit-targets",
+        "wcag-2.2",
+        "touch",
+        "micro-interactions"
+      ],
+      "summary": "Size and pad interactive controls so small visual icons remain effortless to tap and click."
     }
   ]
 }
