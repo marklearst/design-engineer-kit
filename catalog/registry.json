@@ -300,6 +300,84 @@
         "bulk-actions"
       ],
       "summary": "Design high-density product tables with sticky headers, tabular numerals, bulk triage, and predictable sorting."
+    },
+    {
+      "id": "spring-physics-calibration",
+      "name": "Spring Physics Calibration",
+      "category": "motion-and-interaction",
+      "path": "skills/spring-physics-calibration/SKILL.md",
+      "tags": [
+        "springs",
+        "physics",
+        "motion",
+        "transitions"
+      ],
+      "summary": "Tune spring stiffness, damping, and mass per interaction weight instead of using one default curve everywhere."
+    },
+    {
+      "id": "interruptible-gesture-motion",
+      "name": "Interruptible Gesture Motion",
+      "category": "motion-and-interaction",
+      "path": "skills/interruptible-gesture-motion/SKILL.md",
+      "tags": [
+        "gestures",
+        "pointer-events",
+        "drag",
+        "rubber-band"
+      ],
+      "summary": "Build 1:1 pointer-tracked drags with velocity-preserving spring release and rubber-band resistance."
+    },
+    {
+      "id": "scroll-linked-edge-fades",
+      "name": "Scroll-Linked Edge Fades",
+      "category": "motion-and-interaction",
+      "path": "skills/scroll-linked-edge-fades/SKILL.md",
+      "tags": [
+        "scroll",
+        "mask-image",
+        "sticky",
+        "css"
+      ],
+      "summary": "Add scroll-ramped edge fades and sticky header blurs that appear only when content actually overflows."
+    },
+    {
+      "id": "layout-morph-no-reflow",
+      "name": "Layout Morph Without Reflow",
+      "category": "motion-and-interaction",
+      "path": "skills/layout-morph-no-reflow/SKILL.md",
+      "tags": [
+        "layout-animation",
+        "flip",
+        "clip-path",
+        "performance"
+      ],
+      "summary": "Morph expandable cards, tabs, and popovers smoothly without text re-wrapping or layout thrash."
+    },
+    {
+      "id": "reduced-motion-parity",
+      "name": "Reduced-Motion Parity",
+      "category": "motion-and-interaction",
+      "path": "skills/reduced-motion-parity/SKILL.md",
+      "tags": [
+        "reduced-motion",
+        "a11y",
+        "css",
+        "motion"
+      ],
+      "summary": "Preserve spatial clarity and instant feedback when prefers-reduced-motion: reduce is active."
+    },
+    {
+      "id": "tactile-hit-targets",
+      "name": "Tactile Hit Targets",
+      "category": "motion-and-interaction",
+      "path": "skills/tactile-hit-targets/SKILL.md",
+      "tags": [
+        "hit-targets",
+        "wcag-2.2",
+        "touch",
+        "micro-interactions"
+      ],
+      "summary": "Size and pad interactive controls so small visual icons remain effortless to tap and click."
     }
   ]
 }
