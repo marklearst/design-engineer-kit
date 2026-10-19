@@ -80,3 +80,61 @@ test(LABEL + ": rules and verification read as checklists", () => {
   }
 });
 
+test(LABEL + ": every skill includes a verification checklist, example, table, or reference section", () => {
+  for (const skill of inCategory()) {
+    const extraSections = headings(skill.body).filter((h) => h.level === 2).length - 3;
+    const checks = listItems(sectionLines(skill.body, "Verification")).length;
+    const concrete = codeFences(skill.body) + tableRows(skill.body) + Math.max(extraSections, 0) + checks;
+    assert.ok(concrete >= 1, skill.relPath + ": no code example, table, or supplemental reference section");
+  }
+});
+
+test(LABEL + ": tags are unique, tag-safe, and number at least three", () => {
+  for (const skill of inCategory()) {
+    const tags = skill.data.tags;
+    assert.ok(Array.isArray(tags), skill.relPath + ": tags must be a list");
+    assert.ok(tags.length >= 3, skill.relPath + ": expected at least 3 tags");
+    assert.equal(new Set(tags).size, tags.length, skill.relPath + ": duplicate tags");
+    for (const tag of tags) assert.match(tag, TAG_PATTERN, skill.relPath + ": malformed tag " + tag);
+  }
+});
+
+test(LABEL + ": skill markdown has no trailing whitespace or tab indentation", () => {
+  for (const skill of inCategory()) {
+    skill.raw.split("\n").forEach((line, i) => {
+      assert.doesNotMatch(line, / +$/, skill.relPath + ":" + (i + 1) + ": trailing whitespace");
+      assert.doesNotMatch(line, /\t/, skill.relPath + ":" + (i + 1) + ": tab character");
+    });
+  }
+});
+
+test(LABEL + ": category contains the expected number of skills", () => {
+  const skills = inCategory();
+  assert.equal(skills.length, EXPECTED, "expected " + EXPECTED + " skills in " + CATEGORY + ", found " + skills.length);
+});
+
+test(LABEL + ": registry records match skill files, categories, and tags", () => {
+  const registry = loadRegistry();
+  const skills = inCategory();
+  const records = registry.skills.filter((r) => r.category === CATEGORY);
+  assert.equal(records.length, skills.length, CATEGORY + ": registry lists " + records.length + " skills, disk has " + skills.length);
+  const byId = new Map(skills.map((s) => [s.id, s]));
+  for (const rec of records) {
+    const skill = byId.get(rec.id);
+    assert.ok(skill, "registry skill " + rec.id + " is not on disk in " + CATEGORY);
+    assert.equal(rec.path, "skills/" + skill.id + "/SKILL.md", rec.id + ": registry path mismatch");
+    assert.deepEqual(rec.tags, skill.data.tags, rec.id + ": registry tags differ from frontmatter");
+    assert.equal(rec.summary, skill.data.description, rec.id + ": registry summary differs from description");
+  }
+});
+
+test(LABEL + ": skill ids do not collide with other categories", () => {
+  const ids = listSkills().map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate skill ids");
+  const registryIds = loadRegistry().skills.map((r) => r.id);
+  assert.equal(new Set(registryIds).size, registryIds.length, "duplicate skill ids in registry");
+  for (const skill of inCategory()) {
+    assert.ok(registryIds.includes(skill.id), skill.relPath + ": not registered in catalog/registry.json");
+  }
+});
+
