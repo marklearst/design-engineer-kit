@@ -19,3 +19,7 @@ Use before merging any new page, card layout, dashboard, or component demo.
 
 ## Verification
 - Audit the rendered screenshot at 100% and 50% zoom; every visual element must earn its pixels.
+
+## Shadow-Ring & Focus Rules
+- **Hairline ring:** `box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08)` sits cleanly on dark surfaces without shifting layout box dimensions.
+- **Single-stroke focus:** Use `outline: 2px solid var(--color-focus); outline-offset: 2px;` and remove competing `box-shadow` focus rings so keyboard focus never renders a double halo.
