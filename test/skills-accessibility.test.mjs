@@ -60,3 +60,23 @@ test(LABEL + ": headings include one H1 followed by When to use, Rules, and Veri
   }
 });
 
+test(LABEL + ": H1 titles match the registry display names", () => {
+  const names = new Map(loadRegistry().skills.map((r) => [r.id, r.name]));
+  for (const skill of inCategory()) {
+    const h1 = headings(skill.body).find((h) => h.level === 1);
+    if (!names.has(skill.id)) continue; // registered by the catalog commit that follows
+    assert.equal(h1?.text, names.get(skill.id), skill.relPath + ": H1 should match registry name");
+  }
+});
+
+test(LABEL + ": rules and verification read as checklists", () => {
+  for (const skill of inCategory()) {
+    const rules = listItems(sectionLines(skill.body, "Rules"));
+    const verification = listItems(sectionLines(skill.body, "Verification"));
+    assert.ok(rules.length >= 3, skill.relPath + ": Rules should list at least 3 items, found " + rules.length);
+    assert.ok(verification.length >= 1, skill.relPath + ": Verification should list at least 1 check");
+    const when = (sectionLines(skill.body, "When to use") ?? []).join(" ").trim();
+    assert.ok(when.length >= 30, skill.relPath + ": When to use should explain the trigger");
+  }
+});
+
