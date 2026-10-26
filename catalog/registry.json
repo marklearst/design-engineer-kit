@@ -378,6 +378,84 @@
         "micro-interactions"
       ],
       "summary": "Size and pad interactive controls so small visual icons remain effortless to tap and click."
+    },
+    {
+      "id": "wcag-contrast-audit",
+      "name": "WCAG Contrast Audit",
+      "category": "accessibility-and-craft",
+      "path": "skills/wcag-contrast-audit/SKILL.md",
+      "tags": [
+        "wcag-2.2",
+        "contrast",
+        "oklch",
+        "a11y"
+      ],
+      "summary": "Audit text, icon, border, and focus-ring contrast pairs across light, dark, and hover/disabled states."
+    },
+    {
+      "id": "roving-tabindex-keyboard",
+      "name": "Roving Tabindex Keyboard",
+      "category": "accessibility-and-craft",
+      "path": "skills/roving-tabindex-keyboard/SKILL.md",
+      "tags": [
+        "keyboard",
+        "roving-tabindex",
+        "aria",
+        "apg"
+      ],
+      "summary": "Implement WAI-ARIA APG roving tabindex for toolbars, tabs, radio groups, and segmented controls."
+    },
+    {
+      "id": "live-region-announcements",
+      "name": "Live Region Announcements",
+      "category": "accessibility-and-craft",
+      "path": "skills/live-region-announcements/SKILL.md",
+      "tags": [
+        "aria-live",
+        "screen-readers",
+        "toasts",
+        "status"
+      ],
+      "summary": "Announce async updates, filter counts, and validation errors cleanly without interrupting users."
+    },
+    {
+      "id": "anti-ai-slop-ui-pass",
+      "name": "Anti-AI-Slop UI Pass",
+      "category": "accessibility-and-craft",
+      "path": "skills/anti-ai-slop-ui-pass/SKILL.md",
+      "tags": [
+        "craft",
+        "anti-ai-slop",
+        "visual-polish",
+        "ui"
+      ],
+      "summary": "Strip generic AI-generated UI tells and tighten borders, surfaces, typography, and focus states."
+    },
+    {
+      "id": "optical-alignment-check",
+      "name": "Optical Alignment Check",
+      "category": "accessibility-and-craft",
+      "path": "skills/optical-alignment-check/SKILL.md",
+      "tags": [
+        "optical-alignment",
+        "icons",
+        "typography",
+        "craft"
+      ],
+      "summary": "Fix geometric centering illusions on icons, buttons, play triangles, and display typography."
+    },
+    {
+      "id": "dark-light-surface-elevation",
+      "name": "Dark & Light Surface Elevation",
+      "category": "accessibility-and-craft",
+      "path": "skills/dark-light-surface-elevation/SKILL.md",
+      "tags": [
+        "elevation",
+        "surfaces",
+        "dark-mode",
+        "shadows"
+      ],
+      "summary": "Build believable surface depth in light and dark themes using tonal steps, hairlines, and layered shadows."
     }
   ]
 }
