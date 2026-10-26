@@ -37,6 +37,12 @@
     "./skills/scroll-linked-edge-fades",
     "./skills/layout-morph-no-reflow",
     "./skills/reduced-motion-parity",
-    "./skills/tactile-hit-targets"
+    "./skills/tactile-hit-targets",
+    "./skills/wcag-contrast-audit",
+    "./skills/roving-tabindex-keyboard",
+    "./skills/live-region-announcements",
+    "./skills/anti-ai-slop-ui-pass",
+    "./skills/optical-alignment-check",
+    "./skills/dark-light-surface-elevation"
   ]
 }
