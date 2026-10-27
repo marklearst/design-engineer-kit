@@ -80,3 +80,12 @@ test(LABEL + ": rules and verification read as checklists", () => {
   }
 });
 
+test(LABEL + ": every skill includes a verification checklist, example, table, or reference section", () => {
+  for (const skill of inCategory()) {
+    const extraSections = headings(skill.body).filter((h) => h.level === 2).length - 3;
+    const checks = listItems(sectionLines(skill.body, "Verification")).length;
+    const concrete = codeFences(skill.body) + tableRows(skill.body) + Math.max(extraSections, 0) + checks;
+    assert.ok(concrete >= 1, skill.relPath + ": no code example, table, or supplemental reference section");
+  }
+});
+
