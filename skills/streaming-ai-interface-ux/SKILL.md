@@ -18,3 +18,7 @@ Use when building chat interfaces, live JD matchers, streaming code explainers, 
 
 ## Verification
 - Stream a 600-word markdown response with code blocks and tables while scrolling up mid-stream; confirm zero scroll hijacking.
+
+## Token-Stream Layout Stability
+- Buffer partial markdown tokens cleanly so unclosed code fences or tables do not flash raw backticks and jump container height.
+- Reserve min-height on streaming action bars so copy/regenerate controls do not shift adjacent content when a turn finishes.
