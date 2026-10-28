@@ -99,3 +99,12 @@ test(LABEL + ": tags are unique, tag-safe, and number at least three", () => {
   }
 });
 
+test(LABEL + ": skill markdown has no trailing whitespace or tab indentation", () => {
+  for (const skill of inCategory()) {
+    skill.raw.split("\n").forEach((line, i) => {
+      assert.doesNotMatch(line, / +$/, skill.relPath + ":" + (i + 1) + ": trailing whitespace");
+      assert.doesNotMatch(line, /\t/, skill.relPath + ":" + (i + 1) + ": tab character");
+    });
+  }
+});
+
