@@ -43,6 +43,12 @@
     "./skills/live-region-announcements",
     "./skills/anti-ai-slop-ui-pass",
     "./skills/optical-alignment-check",
-    "./skills/dark-light-surface-elevation"
+    "./skills/dark-light-surface-elevation",
+    "./skills/inp-responsiveness-audit",
+    "./skills/ast-token-codemod",
+    "./skills/playwright-visual-a11y-ci",
+    "./skills/streaming-ai-interface-ux",
+    "./skills/human-in-the-loop-review-ui",
+    "./skills/storybook-interaction-tests"
   ]
 }
