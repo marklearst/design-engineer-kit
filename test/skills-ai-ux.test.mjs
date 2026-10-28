@@ -89,3 +89,13 @@ test(LABEL + ": every skill includes a verification checklist, example, table, o
   }
 });
 
+test(LABEL + ": tags are unique, tag-safe, and number at least three", () => {
+  for (const skill of inCategory()) {
+    const tags = skill.data.tags;
+    assert.ok(Array.isArray(tags), skill.relPath + ": tags must be a list");
+    assert.ok(tags.length >= 3, skill.relPath + ": expected at least 3 tags");
+    assert.equal(new Set(tags).size, tags.length, skill.relPath + ": duplicate tags");
+    for (const tag of tags) assert.match(tag, TAG_PATTERN, skill.relPath + ": malformed tag " + tag);
+  }
+});
+
