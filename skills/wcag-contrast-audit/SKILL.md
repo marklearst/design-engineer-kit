@@ -18,3 +18,6 @@ Use before shipping color token updates, new themes, or muted/placeholder text s
 
 ## Verification
 - Run automated contrast checks across all semantic token pairs in both light and dark modes.
+
+## Paired Agent
+Run alongside `agents/a11y-auditor.md` for full WCAG 2.2 AA compliance reviews.

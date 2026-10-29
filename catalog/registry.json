@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.3.0",
   "agents": [
     {
       "id": "token-architect",
@@ -456,6 +456,84 @@
         "shadows"
       ],
       "summary": "Build believable surface depth in light and dark themes using tonal steps, hairlines, and layered shadows."
+    },
+    {
+      "id": "inp-responsiveness-audit",
+      "name": "INP Responsiveness Audit",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/inp-responsiveness-audit/SKILL.md",
+      "tags": [
+        "inp",
+        "performance",
+        "cwv",
+        "react-19"
+      ],
+      "summary": "Diagnose and eliminate slow Interaction to Next Paint (INP) handlers across clicks, typing, and filters."
+    },
+    {
+      "id": "ast-token-codemod",
+      "name": "AST Token Codemod",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/ast-token-codemod/SKILL.md",
+      "tags": [
+        "codemod",
+        "ast",
+        "tokens",
+        "migrations"
+      ],
+      "summary": "Write safe, idempotent AST transforms to rename CSS custom properties, token imports, and React props."
+    },
+    {
+      "id": "playwright-visual-a11y-ci",
+      "name": "Playwright Visual & A11y CI",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/playwright-visual-a11y-ci/SKILL.md",
+      "tags": [
+        "playwright",
+        "axe-core",
+        "visual-regression",
+        "ci"
+      ],
+      "summary": "Automate WCAG 2.2 axe-core scans and deterministic light/dark visual snapshots in CI."
+    },
+    {
+      "id": "streaming-ai-interface-ux",
+      "name": "Streaming AI Interface UX",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/streaming-ai-interface-ux/SKILL.md",
+      "tags": [
+        "ai-ui",
+        "streaming",
+        "ux",
+        "layout-stability"
+      ],
+      "summary": "Design calm, readable streaming AI interfaces with auto-scroll respect, stop controls, and zero layout jitter."
+    },
+    {
+      "id": "human-in-the-loop-review-ui",
+      "name": "Human-in-the-Loop Review UI",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/human-in-the-loop-review-ui/SKILL.md",
+      "tags": [
+        "ai-ui",
+        "review-queue",
+        "diffs",
+        "trust"
+      ],
+      "summary": "Design approval queues and AI diff reviewers that keep humans fast, confident, and reversible."
+    },
+    {
+      "id": "storybook-interaction-tests",
+      "name": "Storybook Interaction Tests",
+      "category": "tooling-perf-and-ai-ui",
+      "path": "skills/storybook-interaction-tests/SKILL.md",
+      "tags": [
+        "storybook",
+        "testing",
+        "play-functions",
+        "a11y"
+      ],
+      "summary": "Write deterministic Storybook play functions that verify keyboard, focus, and state contracts in CI."
     }
   ]
 }
