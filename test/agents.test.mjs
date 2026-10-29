@@ -139,3 +139,30 @@ test("agent markdown has no trailing whitespace or tab indentation", () => {
   }
 });
 
+test("registry agent records match agent frontmatter and file paths", () => {
+  const agents = new Map(listAgents().map((a) => [a.id, a]));
+  const records = loadRegistry().agents;
+  assert.equal(records.length, agents.size, "registry agent count differs from agents/ on disk");
+  for (const rec of records) {
+    const agent = agents.get(rec.id);
+    assert.ok(agent, `registry agent not on disk: ${rec.id}`);
+    assert.equal(rec.path, agent.relPath, `${rec.id}: registry path mismatch`);
+    assert.equal(rec.category, agent.data.category, `${rec.id}: registry category mismatch`);
+    assert.deepEqual(rec.tags, agent.data.tags, `${rec.id}: registry tags differ from frontmatter`);
+    assert.equal(rec.summary, agent.data.description, `${rec.id}: registry summary differs from description`);
+    assert.ok(rec.name && rec.name !== rec.id, `${rec.id}: registry display name should be human readable`);
+  }
+});
+
+test("cross-referenced agent and skill files resolve on disk", () => {
+  const entries = [...listAgents(), ...listSkills()];
+  let refs = 0;
+  for (const entry of entries) {
+    for (const ref of markdownReferences(entry.body)) {
+      refs++;
+      const target = ref.startsWith("skills/") && !ref.endsWith("SKILL.md") ? `${ref}/SKILL.md` : ref;
+      assert.ok(exists(target), `${entry.relPath}: broken reference ${ref}`);
+    }
+  }
+});
+
