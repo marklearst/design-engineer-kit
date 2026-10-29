@@ -35,3 +35,45 @@ mcp-server/       Stdio MCP server and registry validator CLI
 | `design-to-code-bridge` | systems | Figma Variables and component parity with code |
 | `codemod-migration-engineer` | tooling | AST codemods, SemVer deprecations, and migration guides |
 | `storybook-docs-editor` | tooling | Stories, play-function interaction tests, and live a11y |
+
+## Skills Catalog (30)
+
+### Tokens & Systems (6)
+- `dtcg-token-layering` — Primitive, semantic, and component W3C DTCG boundaries
+- `semantic-color-roles` — Role-based OKLCH color naming with verified contrast pairs
+- `concentric-border-radii` — Parallel nested container radii math
+- `type-scale-rhythm` — Restrained type scales, tracking, and tabular numerals
+- `token-breaking-change-diff` — SemVer impact classification for token PRs
+- `multi-brand-theming` — Attribute-scoped brand and mode token overrides
+
+### Components & React (6)
+- `compound-component-api` — Scoped Context multi-part React 19 primitives
+- `polymorphic-slot-pattern` — Clean prop, ref, and event merging via Slot/asChild
+- `controlled-uncontrolled-state` — Dual controlled/uncontrolled stateful hooks
+- `accessible-dialog-drawer` — Top-layer modals/drawers with focus return and scroll lock
+- `command-palette-ergonomics` — Fast Cmd+K palettes with combobox ARIA semantics
+- `dense-data-table-ux` — Sticky headers, tabular columns, and keyboard bulk triage
+
+### Motion & Interaction (6)
+- `spring-physics-calibration` — Interaction-weighted spring stiffness and damping
+- `interruptible-gesture-motion` — 1:1 drag tracking, rubber-banding, and velocity projection
+- `scroll-linked-edge-fades` — Overflow-aware mask fades and sticky blur hairlines
+- `layout-morph-no-reflow` — Reflow-free container morphs on the compositor thread
+- `reduced-motion-parity` — Functional instant/crossfade fallbacks under reduced motion
+- `tactile-hit-targets` — WCAG 2.2 target sizing with invisible hit-area expansion
+
+### Accessibility & Craft (6)
+- `wcag-contrast-audit` — Text, icon, border, and translucent surface contrast checks
+- `roving-tabindex-keyboard` — WAI-ARIA APG composite keyboard navigation
+- `live-region-announcements` — Polite/assertive async status without screen-reader spam
+- `anti-ai-slop-ui-pass` — Stripping generic template tells and double-stroke rings
+- `optical-alignment-check` — Optical centering for icons, buttons, and display type
+- `dark-light-surface-elevation` — Tonal step ladders, top highlights, and layered shadows
+
+### Tooling, Perf & AI UI (6)
+- `inp-responsiveness-audit` — Diagnosing input delay, processing, and paint stalls
+- `ast-token-codemod` — Idempotent PostCSS/Acorn token and prop migrations
+- `playwright-visual-a11y-ci` — Deterministic light/dark snapshots and axe-core gates
+- `streaming-ai-interface-ux` — Scroll-respecting streams, AbortController, and stability
+- `human-in-the-loop-review-ui` — Diff provenance, keyboard triage, and optimistic undo
+- `storybook-interaction-tests` — Role-based play functions verifying focus and ARIA
