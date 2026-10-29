@@ -36,3 +36,6 @@ Use when creating a new token system, refactoring raw CSS variables into W3C DTC
 - Zero hex/rgb/px literals outside `primitive.*`.
 - Every alias resolves to a leaf of matching `$type`.
 - Light and dark semantic files export the exact same key set.
+
+## Paired Agent
+Run alongside `agents/token-architect.md` during schema reviews and breaking-change checks.
