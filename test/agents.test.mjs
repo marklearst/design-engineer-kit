@@ -166,3 +166,13 @@ test("cross-referenced agent and skill files resolve on disk", () => {
   }
 });
 
+test("paired agent references point at real specialist agents", () => {
+  const agentIds = new Set(listAgents().map((a) => a.id));
+  for (const skill of listSkills()) {
+    const paired = sectionLines(skill.body, "Paired Agent");
+    if (!paired) continue;
+    const match = /agents\/([a-z0-9-]+)\.md/.exec(paired.join("\n"));
+    assert.ok(match, `${skill.relPath}: Paired Agent section should link agents/<id>.md`);
+    assert.ok(agentIds.has(match[1]), `${skill.relPath}: paired agent ${match[1]} does not exist`);
+  }
+});
