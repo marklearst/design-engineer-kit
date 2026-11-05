@@ -137,3 +137,21 @@ export function loadCatalog(rootDir: string): Catalog {
 
   return { rootDir, agents, skills };
 }
+
+export function filterEntries(
+  entries: CatalogEntry[],
+  options?: { category?: string; tag?: string }
+): CatalogEntry[] {
+  const cat = options?.category?.toLowerCase().trim();
+  const tag = options?.tag?.toLowerCase().trim();
+  return entries.filter((entry) => {
+    if (cat && entry.category.toLowerCase() !== cat) return false;
+    if (tag && !entry.tags.includes(tag)) return false;
+    return true;
+  });
+}
+
+export function getEntryById(entries: CatalogEntry[], id: string): CatalogEntry | undefined {
+  const target = id.toLowerCase().trim();
+  return entries.find((e) => e.id.toLowerCase() === target || e.name.toLowerCase() === target);
+}
