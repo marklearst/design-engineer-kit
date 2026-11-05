@@ -1,9 +1,28 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export type EntryKind = "agent" | "skill";
+
 export interface FrontmatterResult {
   data: Record<string, string | string[]>;
   body: string;
+}
+
+export interface CatalogEntry {
+  id: string;
+  kind: EntryKind;
+  name: string;
+  description: string;
+  category: string;
+  tags: string[];
+  path: string;
+  body: string;
+}
+
+export interface Catalog {
+  rootDir: string;
+  agents: CatalogEntry[];
+  skills: CatalogEntry[];
 }
 
 export function parseFrontmatter(raw: string): FrontmatterResult {
@@ -50,4 +69,71 @@ export function resolveRepoRoot(fromDir: string): string {
     current = parent;
   }
   return path.resolve(fromDir);
+}
+
+function asString(val: string | string[] | undefined, fallback = ""): string {
+  if (typeof val === "string") return val;
+  if (Array.isArray(val)) return val.join(", ");
+  return fallback;
+}
+
+function asTags(val: string | string[] | undefined): string[] {
+  if (Array.isArray(val)) return val.map((t) => t.toLowerCase().trim()).filter(Boolean);
+  if (typeof val === "string" && val.trim()) {
+    return val.split(",").map((t) => t.toLowerCase().trim()).filter(Boolean);
+  }
+  return [];
+}
+
+export function loadCatalog(rootDir: string): Catalog {
+  const agentsDir = path.join(rootDir, "agents");
+  const skillsDir = path.join(rootDir, "skills");
+  const agents: CatalogEntry[] = [];
+  const skills: CatalogEntry[] = [];
+
+  if (fs.existsSync(agentsDir)) {
+    const files = fs.readdirSync(agentsDir).filter((f) => f.endsWith(".md")).sort();
+    for (const file of files) {
+      const relPath = `agents/${file}`;
+      const raw = fs.readFileSync(path.join(agentsDir, file), "utf8");
+      const { data, body } = parseFrontmatter(raw);
+      const id = file.replace(/\.md$/, "");
+      agents.push({
+        id,
+        kind: "agent",
+        name: asString(data.name, id),
+        description: asString(data.description),
+        category: asString(data.category, "general"),
+        tags: asTags(data.tags),
+        path: relPath,
+        body
+      });
+    }
+  }
+
+  if (fs.existsSync(skillsDir)) {
+    const dirs = fs.readdirSync(skillsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
+    for (const dir of dirs) {
+      const fullPath = path.join(skillsDir, dir, "SKILL.md");
+      if (!fs.existsSync(fullPath)) continue;
+      const relPath = `skills/${dir}/SKILL.md`;
+      const raw = fs.readFileSync(fullPath, "utf8");
+      const { data, body } = parseFrontmatter(raw);
+      skills.push({
+        id: dir,
+        kind: "skill",
+        name: asString(data.name, dir),
+        description: asString(data.description),
+        category: asString(data.category, "general"),
+        tags: asTags(data.tags),
+        path: relPath,
+        body
+      });
+    }
+  }
+
+  return { rootDir, agents, skills };
 }
