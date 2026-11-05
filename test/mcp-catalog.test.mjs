@@ -23,3 +23,19 @@ test("parseFrontmatter returns an empty tag list for tags: []", () => {
   assert.deepEqual(data.tags, []);
 });
 
+test("parseFrontmatter falls back to the raw body when frontmatter is missing or unclosed", () => {
+  for (const name of ["missing-closing-fence.md", "no-frontmatter.md"]) {
+    const raw = fixture(name);
+    const { data, body } = parseFrontmatter(raw);
+    assert.deepEqual(data, {}, name + ": expected no parsed frontmatter");
+    assert.equal(body, raw.trim());
+  }
+});
+
+test("parseFrontmatter normalizes CRLF line endings", () => {
+  const raw = fixture("valid-agent.md").replace(/\n/g, "\r\n");
+  const { data } = parseFrontmatter(raw);
+  assert.equal(data.name, "sample-agent");
+  assert.deepEqual(data.tags, ["tokens", "quoted-tag", "wcag-2.2"]);
+});
+
