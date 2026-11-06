@@ -31,3 +31,16 @@ test("filterEntries filters by category and tag", () => {
   const dtcgSkills = filterEntries(catalog.skills, { tag: "dtcg" });
   assert.ok(dtcgSkills.length >= 2);
 });
+
+import { searchCatalog } from "../src/catalog.ts";
+
+test("searchCatalog ranks exact id and tag matches highest", () => {
+  const catalog = loadCatalog(repoRoot);
+  const hits = searchCatalog(catalog, "spring physics");
+  assert.ok(hits.length > 0);
+  assert.equal(hits[0].entry.id, "spring-physics-calibration");
+
+  const agentOnly = searchCatalog(catalog, "wcag", { kind: "agent" });
+  assert.ok(agentOnly.length > 0);
+  assert.equal(agentOnly[0].entry.id, "a11y-auditor");
+});
