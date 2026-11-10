@@ -39,3 +39,21 @@ test("parseFrontmatter normalizes CRLF line endings", () => {
   assert.deepEqual(data.tags, ["tokens", "quoted-tag", "wcag-2.2"]);
 });
 
+test("getEntryById resolves ids case-insensitively and ignores surrounding whitespace", () => {
+  const catalog = loadCatalog(repoRoot);
+  assert.equal(getEntryById(catalog.agents, "TOKEN-ARCHITECT")?.id, "token-architect");
+  assert.equal(getEntryById(catalog.agents, " Motion-Choreographer ")?.id, "motion-choreographer");
+  assert.equal(getEntryById(catalog.skills, "  dtcg-token-layering ")?.id, "dtcg-token-layering");
+  assert.equal(getEntryById(catalog.skills, "missing-skill"), undefined);
+});
+
+test("filterEntries matches tags case-insensitively and combines category with tag", () => {
+  const catalog = loadCatalog(repoRoot);
+  const dtcg = filterEntries(catalog.agents, { tag: "DTCG" });
+  assert.deepEqual(dtcg.map((a) => a.id), ["token-architect"]);
+  const combined = filterEntries(catalog.skills, { category: "Tokens-And-Systems", tag: "tokens" });
+  assert.ok(combined.length >= 1);
+  assert.ok(combined.every((s) => s.category === "tokens-and-systems" && s.tags.includes("tokens")));
+  assert.deepEqual(filterEntries(catalog.skills, { tag: "no-such-tag" }), []);
+});
+
