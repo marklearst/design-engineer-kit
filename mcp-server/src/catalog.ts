@@ -203,3 +203,76 @@ export function searchCatalog(
   const limit = options?.limit ?? 10;
   return hits.slice(0, limit);
 }
+
+export interface RegistryRecord {
+  id: string;
+  name: string;
+  category: string;
+  path: string;
+  tags: string[];
+  summary: string;
+}
+
+export interface RegistryFile {
+  version: string;
+  agents: RegistryRecord[];
+  skills: RegistryRecord[];
+}
+
+export interface ValidationReport {
+  ok: boolean;
+  agentCount: number;
+  skillCount: number;
+  errors: string[];
+}
+
+export function validateRegistry(rootDir: string): ValidationReport {
+  const errors: string[] = [];
+  const registryPath = path.join(rootDir, "catalog", "registry.json");
+  if (!fs.existsSync(registryPath)) {
+    return { ok: false, agentCount: 0, skillCount: 0, errors: ["Missing catalog/registry.json"] };
+  }
+
+  const registry = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
+  const catalog = loadCatalog(rootDir);
+
+  const diskAgents = new Map(catalog.agents.map((a) => [a.id, a]));
+  const diskSkills = new Map(catalog.skills.map((s) => [s.id, s]));
+  const regAgentIds = new Set<string>();
+  const regSkillIds = new Set<string>();
+
+  for (const rec of registry.agents) {
+    if (regAgentIds.has(rec.id)) errors.push(`Duplicate agent id in registry: ${rec.id}`);
+    regAgentIds.add(rec.id);
+    const full = path.join(rootDir, rec.path);
+    if (!fs.existsSync(full)) errors.push(`Missing agent file: ${rec.path}`);
+    const disk = diskAgents.get(rec.id);
+    if (!disk) errors.push(`Registry agent not indexed on disk: ${rec.id}`);
+    else if (!disk.description) errors.push(`Agent missing frontmatter description: ${rec.path}`);
+  }
+
+  for (const id of diskAgents.keys()) {
+    if (!regAgentIds.has(id)) errors.push(`Unregistered agent on disk: agents/${id}.md`);
+  }
+
+  for (const rec of registry.skills) {
+    if (regSkillIds.has(rec.id)) errors.push(`Duplicate skill id in registry: ${rec.id}`);
+    regSkillIds.add(rec.id);
+    const full = path.join(rootDir, rec.path);
+    if (!fs.existsSync(full)) errors.push(`Missing skill file: ${rec.path}`);
+    const disk = diskSkills.get(rec.id);
+    if (!disk) errors.push(`Registry skill not indexed on disk: ${rec.id}`);
+    else if (!disk.description) errors.push(`Skill missing frontmatter description: ${rec.path}`);
+  }
+
+  for (const id of diskSkills.keys()) {
+    if (!regSkillIds.has(id)) errors.push(`Unregistered skill on disk: skills/${id}/SKILL.md`);
+  }
+
+  return {
+    ok: errors.length === 0,
+    agentCount: catalog.agents.length,
+    skillCount: catalog.skills.length,
+    errors
+  };
+}
