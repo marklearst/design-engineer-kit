@@ -57,3 +57,72 @@ test("filterEntries matches tags case-insensitively and combines category with t
   assert.deepEqual(filterEntries(catalog.skills, { tag: "no-such-tag" }), []);
 });
 
+test("searchCatalog returns no hits for blank queries and respects a zero limit", () => {
+  const catalog = loadCatalog(repoRoot);
+  assert.deepEqual(searchCatalog(catalog, ""), []);
+  assert.deepEqual(searchCatalog(catalog, "   "), []);
+  assert.deepEqual(searchCatalog(catalog, "spring", { limit: 0 }), []);
+});
+
+test("searchCatalog scores exact id matches above partial matches", () => {
+  const catalog = loadCatalog(repoRoot);
+  const hits = searchCatalog(catalog, "a11y-auditor", { limit: 20 });
+  assert.equal(hits[0].entry.id, "a11y-auditor");
+  for (let i = 1; i < hits.length; i++) assert.ok(hits[i - 1].score >= hits[i].score);
+});
+
+/** Copy the catalog inputs into a temp dir so validation failures can be simulated safely. */
+function makeFixtureRepo() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dek-registry-"));
+  for (const rel of ["agents", "skills", "catalog"]) {
+    fs.cpSync(path.join(repoRoot, rel), path.join(dir, rel), { recursive: true });
+  }
+  return dir;
+}
+
+test("validateRegistry reports agents and skills that exist on disk but are missing from the registry", () => {
+  const dir = makeFixtureRepo();
+  try {
+    const registryPath = path.join(dir, "catalog/registry.json");
+    const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
+    const [removedAgent] = registry.agents.splice(0, 1);
+    const [removedSkill] = registry.skills.splice(0, 1);
+    fs.writeFileSync(registryPath, JSON.stringify(registry, null, 2));
+    const report = validateRegistry(dir);
+    assert.equal(report.ok, false);
+    assert.ok(report.errors.includes("Unregistered agent on disk: agents/" + removedAgent.id + ".md"), report.errors.join("; "));
+    assert.ok(report.errors.includes("Unregistered skill on disk: skills/" + removedSkill.id + "/SKILL.md"), report.errors.join("; "));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("validateRegistry reports registry records whose files are missing and duplicate ids", () => {
+  const dir = makeFixtureRepo();
+  try {
+    const registryPath = path.join(dir, "catalog/registry.json");
+    const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
+    const victim = registry.skills[0];
+    fs.rmSync(path.join(dir, victim.path));
+    registry.agents.push({ ...registry.agents[0] });
+    fs.writeFileSync(registryPath, JSON.stringify(registry, null, 2));
+    const report = validateRegistry(dir);
+    assert.equal(report.ok, false);
+    assert.ok(report.errors.includes("Missing skill file: " + victim.path), report.errors.join("; "));
+    assert.ok(report.errors.includes("Duplicate agent id in registry: " + registry.agents[0].id), report.errors.join("; "));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("validateRegistry reports a missing registry file", () => {
+  const dir = makeFixtureRepo();
+  try {
+    fs.rmSync(path.join(dir, "catalog/registry.json"));
+    const report = validateRegistry(dir);
+    assert.equal(report.ok, false);
+    assert.deepEqual(report.errors, ["Missing catalog/registry.json"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
