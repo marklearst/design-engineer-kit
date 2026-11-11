@@ -105,6 +105,20 @@ export function handleRequest(catalog: Catalog, req: JsonRpcRequest): JsonRpcRes
       return createSuccess(req.id, toolText(entry));
     }
 
+    if (name === "list_skills") {
+      const rows = filterEntries(catalog.skills, {
+        category: typeof args.category === "string" ? args.category : undefined,
+        tag: typeof args.tag === "string" ? args.tag : undefined
+      }).map(({ id, name: n, category, tags, description, path: p }) => ({ id, name: n, category, tags, description, path: p }));
+      return createSuccess(req.id, toolText({ count: rows.length, skills: rows }));
+    }
+
+    if (name === "get_skill") {
+      const entry = getEntryById(catalog.skills, String(args.id ?? ""));
+      if (!entry) return createSuccess(req.id, toolText(`Skill not found: ${String(args.id ?? "")}`, true));
+      return createSuccess(req.id, toolText(entry));
+    }
+
     return createError(req.id, -32602, `Unknown tool: ${name}`);
   }
 
