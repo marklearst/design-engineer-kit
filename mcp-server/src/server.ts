@@ -1,4 +1,4 @@
-import type { Catalog } from "./catalog.ts";
+import { filterEntries, getEntryById, type Catalog } from "./catalog.ts";
 
 export interface JsonRpcRequest {
   jsonrpc: "2.0";
@@ -60,6 +60,13 @@ export const TOOL_DEFINITIONS = [
   }
 ];
 
+function toolText(payload: unknown, isError = false) {
+  return {
+    content: [{ type: "text", text: typeof payload === "string" ? payload : JSON.stringify(payload, null, 2) }],
+    ...(isError ? { isError: true } : {})
+  };
+}
+
 export function createSuccess(id: string | number | null, result: unknown): JsonRpcResponse {
   return { jsonrpc: "2.0", id, result };
 }
@@ -68,7 +75,7 @@ export function createError(id: string | number | null, code: number, message: s
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
-export function handleRequest(_catalog: Catalog, req: JsonRpcRequest): JsonRpcResponse | null {
+export function handleRequest(catalog: Catalog, req: JsonRpcRequest): JsonRpcResponse | null {
   if (req.id === undefined) return null;
   if (req.method === "initialize") {
     return createSuccess(req.id, {
@@ -79,5 +86,27 @@ export function handleRequest(_catalog: Catalog, req: JsonRpcRequest): JsonRpcRe
   }
   if (req.method === "ping") return createSuccess(req.id, {});
   if (req.method === "tools/list") return createSuccess(req.id, { tools: TOOL_DEFINITIONS });
+
+  if (req.method === "tools/call") {
+    const name = String(req.params?.name ?? "");
+    const args = (req.params?.arguments ?? {}) as Record<string, unknown>;
+
+    if (name === "list_agents") {
+      const rows = filterEntries(catalog.agents, {
+        category: typeof args.category === "string" ? args.category : undefined,
+        tag: typeof args.tag === "string" ? args.tag : undefined
+      }).map(({ id, name: n, category, tags, description, path: p }) => ({ id, name: n, category, tags, description, path: p }));
+      return createSuccess(req.id, toolText({ count: rows.length, agents: rows }));
+    }
+
+    if (name === "get_agent") {
+      const entry = getEntryById(catalog.agents, String(args.id ?? ""));
+      if (!entry) return createSuccess(req.id, toolText(`Agent not found: ${String(args.id ?? "")}`, true));
+      return createSuccess(req.id, toolText(entry));
+    }
+
+    return createError(req.id, -32602, `Unknown tool: ${name}`);
+  }
+
   return createError(req.id, -32601, `Unknown method: ${req.method}`);
 }
