@@ -67,3 +67,13 @@ test("list_skills and list_agents filter by category case-insensitively", () => 
   assert.ok(agents.agents.every((a) => a.category === "systems"));
 });
 
+test("category and tag filters combine, and unknown categories return an empty list", () => {
+  const tagged = toolJson(call(74, "list_skills", { category: "accessibility-and-craft", tag: "WCAG-2.2" }));
+  assert.ok(tagged.count >= 1);
+  assert.ok(tagged.skills.every((s) => s.category === "accessibility-and-craft" && s.tags.includes("wcag-2.2")));
+
+  const none = toolJson(call(75, "list_skills", { category: "not-a-category" }));
+  assert.equal(none.count, 0);
+  assert.deepEqual(none.skills, []);
+});
+
