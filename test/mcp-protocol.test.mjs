@@ -32,3 +32,13 @@ test("unknown JSON-RPC methods return -32601 with the request id", () => {
   assert.equal(res.result, undefined);
 });
 
+test("notifications (requests without an id) produce no response", () => {
+  assert.equal(handleRequest(catalog, { jsonrpc: "2.0", method: "notifications/initialized" }), null);
+});
+
+test("ping returns an empty result object", () => {
+  const res = handleRequest(catalog, { jsonrpc: "2.0", id: "ping-1", method: "ping" });
+  assert.equal(res.id, "ping-1");
+  assert.deepEqual(res.result, {});
+});
+
