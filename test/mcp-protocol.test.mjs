@@ -77,3 +77,16 @@ test("category and tag filters combine, and unknown categories return an empty l
   assert.deepEqual(none.skills, []);
 });
 
+test("get_agent and get_skill report missing ids as tool errors, not protocol errors", () => {
+  const agent = call(76, "get_agent", { id: "nobody" });
+  assert.equal(agent.error, undefined);
+  assert.equal(agent.result.isError, true);
+  assert.match(agent.result.content[0].text, /Agent not found: nobody/);
+
+  const skill = call(77, "get_skill", { id: "TOKEN-ARCHITECT" });
+  assert.equal(skill.result.isError, true, "skill lookup should not resolve an agent id");
+
+  const found = toolJson(call(78, "get_skill", { id: "DTCG-Token-Layering" }));
+  assert.equal(found.id, "dtcg-token-layering");
+});
+
