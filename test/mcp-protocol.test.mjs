@@ -42,3 +42,14 @@ test("ping returns an empty result object", () => {
   assert.deepEqual(res.result, {});
 });
 
+test("calling an unknown tool returns -32602 invalid params", () => {
+  const res = call(42, "delete_everything");
+  assert.equal(res.error.code, -32602);
+  assert.match(res.error.message, /Unknown tool: delete_everything/);
+});
+
+test("tools/call without a tool name returns -32602", () => {
+  const res = handleRequest(catalog, { jsonrpc: "2.0", id: 43, method: "tools/call", params: {} });
+  assert.equal(res.error.code, -32602);
+});
+
