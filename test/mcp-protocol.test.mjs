@@ -53,3 +53,17 @@ test("tools/call without a tool name returns -32602", () => {
   assert.equal(res.error.code, -32602);
 });
 
+test("list_skills and list_agents filter by category case-insensitively", () => {
+  const exact = toolJson(call(70, "list_skills", { category: "motion-and-interaction" }));
+  const upper = toolJson(call(71, "list_skills", { category: "MOTION-AND-INTERACTION" }));
+  const padded = toolJson(call(72, "list_skills", { category: "  motion-and-interaction " }));
+  assert.equal(exact.count, 6);
+  assert.deepEqual(upper.skills.map((s) => s.id), exact.skills.map((s) => s.id));
+  assert.deepEqual(padded.skills.map((s) => s.id), exact.skills.map((s) => s.id));
+  assert.ok(exact.skills.every((s) => s.category === "motion-and-interaction"));
+
+  const agents = toolJson(call(73, "list_agents", { category: "Systems" }));
+  assert.equal(agents.count, 3);
+  assert.ok(agents.agents.every((a) => a.category === "systems"));
+});
+
