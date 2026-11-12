@@ -1,4 +1,4 @@
-import { filterEntries, getEntryById, type Catalog } from "./catalog.ts";
+import { filterEntries, getEntryById, searchCatalog, validateRegistry, type Catalog, type EntryKind } from "./catalog.ts";
 
 export interface JsonRpcRequest {
   jsonrpc: "2.0";
@@ -117,6 +117,27 @@ export function handleRequest(catalog: Catalog, req: JsonRpcRequest): JsonRpcRes
       const entry = getEntryById(catalog.skills, String(args.id ?? ""));
       if (!entry) return createSuccess(req.id, toolText(`Skill not found: ${String(args.id ?? "")}`, true));
       return createSuccess(req.id, toolText(entry));
+    }
+
+    if (name === "search_toolkit") {
+      const query = String(args.query ?? "").trim();
+      if (!query) return createSuccess(req.id, toolText("Missing required query parameter.", true));
+      const kind = args.kind === "agent" || args.kind === "skill" ? (args.kind as EntryKind) : undefined;
+      const limit = typeof args.limit === "number" ? args.limit : 10;
+      const hits = searchCatalog(catalog, query, { kind, limit }).map(({ entry, score }) => ({
+        id: entry.id,
+        kind: entry.kind,
+        category: entry.category,
+        description: entry.description,
+        path: entry.path,
+        score
+      }));
+      return createSuccess(req.id, toolText({ query, count: hits.length, hits }));
+    }
+
+    if (name === "validate_registry") {
+      const report = validateRegistry(catalog.rootDir);
+      return createSuccess(req.id, toolText(report, !report.ok));
     }
 
     return createError(req.id, -32602, `Unknown tool: ${name}`);
