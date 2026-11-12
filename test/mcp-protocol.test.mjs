@@ -90,3 +90,27 @@ test("get_agent and get_skill report missing ids as tool errors, not protocol er
   assert.equal(found.id, "dtcg-token-layering");
 });
 
+test("search_toolkit treats empty and whitespace-only queries as a tool error", () => {
+  for (const query of ["", "   ", "\t\n"]) {
+    const res = call(60, "search_toolkit", { query });
+    assert.equal(res.result.isError, true, `query ${JSON.stringify(query)} should be rejected`);
+    assert.match(res.result.content[0].text, /Missing required query parameter/);
+  }
+  const missing = call(61, "search_toolkit", {});
+  assert.equal(missing.result.isError, true);
+});
+
+test("search is case-insensitive across ids, tags, and descriptions", () => {
+  const lower = searchCatalog(catalog, "wcag").map((h) => [h.entry.id, h.score]);
+  const upper = searchCatalog(catalog, "WCAG").map((h) => [h.entry.id, h.score]);
+  const mixed = searchCatalog(catalog, "WcAg").map((h) => [h.entry.id, h.score]);
+  assert.ok(lower.length > 0);
+  assert.deepEqual(upper, lower);
+  assert.deepEqual(mixed, lower);
+
+  const toolLower = toolJson(call(62, "search_toolkit", { query: "spring physics" }));
+  const toolUpper = toolJson(call(63, "search_toolkit", { query: "SPRING PHYSICS" }));
+  assert.deepEqual(toolUpper.hits.map((h) => h.id), toolLower.hits.map((h) => h.id));
+  assert.equal(toolLower.hits[0].id, "spring-physics-calibration");
+});
+
