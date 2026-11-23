@@ -54,3 +54,47 @@ test("validateRegistry passes with zero errors across all 10 agents and 30 skill
   assert.equal(report.skillCount, 30);
   assert.deepEqual(report.errors, []);
 });
+
+import { handleRequest, extractFrames, encodeFrame } from "../src/server.ts";
+
+test("MCP JSON-RPC handlers serve initialize, tools/list, and tools/call", () => {
+  const catalog = loadCatalog(repoRoot);
+
+  const initRes = handleRequest(catalog, { jsonrpc: "2.0", id: 1, method: "initialize" });
+  assert.equal(initRes?.result.serverInfo.name, "design-engineer-kit");
+
+  const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.equal(listRes?.result.tools.length, 6);
+
+  const agentsRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "list_agents", arguments: { category: "systems" } }
+  });
+  const parsedAgents = JSON.parse(agentsRes?.result.content[0].text);
+  assert.equal(parsedAgents.count, 3);
+
+  const searchRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 4,
+    method: "tools/call",
+    params: { name: "search_toolkit", arguments: { query: "codemod" } }
+  });
+  const parsedSearch = JSON.parse(searchRes?.result.content[0].text);
+  assert.ok(parsedSearch.count >= 2);
+});
+
+test("extractFrames and encodeFrame round-trip Content-Length and NDJSON", () => {
+  const msg = { jsonrpc: "2.0", id: 9, result: { ok: true } };
+  const cl = encodeFrame(msg, "content-length");
+  const parsedCl = extractFrames(cl);
+  assert.equal(parsedCl.frames.length, 1);
+  assert.equal(parsedCl.frames[0].framing, "content-length");
+  assert.deepEqual(JSON.parse(parsedCl.frames[0].payload), msg);
+
+  const nd = encodeFrame(msg, "ndjson");
+  const parsedNd = extractFrames(nd);
+  assert.equal(parsedNd.frames.length, 1);
+  assert.equal(parsedNd.frames[0].framing, "ndjson");
+});
