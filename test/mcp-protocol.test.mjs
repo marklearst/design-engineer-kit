@@ -114,3 +114,39 @@ test("search is case-insensitive across ids, tags, and descriptions", () => {
   assert.equal(toolLower.hits[0].id, "spring-physics-calibration");
 });
 
+test("search respects kind filters and result limits", () => {
+  const skillsOnly = toolJson(call(64, "search_toolkit", { query: "motion", kind: "skill", limit: 50 }));
+  assert.ok(skillsOnly.hits.length > 0);
+  assert.ok(skillsOnly.hits.every((h) => h.kind === "skill"));
+
+  const limited = toolJson(call(65, "search_toolkit", { query: "motion", limit: 2 }));
+  assert.equal(limited.hits.length, 2);
+  assert.equal(limited.count, 2);
+
+  const scores = limited.hits.map((h) => h.score);
+  assert.ok(scores[0] >= scores[1], "hits should be sorted by descending score");
+});
+
+test("search returns zero hits for terms that match nothing", () => {
+  const res = toolJson(call(66, "search_toolkit", { query: "zzqxv-no-such-term" }));
+  assert.equal(res.count, 0);
+  assert.deepEqual(res.hits, []);
+});
+
+test("stdio server answers NDJSON and Content-Length requests with matching framing", () => {
+  const ndjson = runCli([], '{"jsonrpc":"2.0","id":80,"method":"tools/list"}\n');
+  assert.equal(ndjson.status, 0);
+  const ndLines = ndjson.stdout.trim().split("\n");
+  assert.equal(ndLines.length, 1);
+  assert.equal(JSON.parse(ndLines[0]).result.tools.length, 6);
+
+  const payload = JSON.stringify({ jsonrpc: "2.0", id: 81, method: "initialize" });
+  const framed = `Content-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`;
+  const cl = runCli([], framed);
+  assert.equal(cl.status, 0);
+  assert.match(cl.stdout, /^Content-Length: \d+\r\n\r\n/);
+  const parsed = extractFrames(cl.stdout);
+  assert.equal(parsed.frames[0].framing, "content-length");
+  assert.equal(JSON.parse(parsed.frames[0].payload).result.serverInfo.name, "design-engineer-kit");
+});
+
