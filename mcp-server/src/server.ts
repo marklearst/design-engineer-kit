@@ -145,3 +145,49 @@ export function handleRequest(catalog: Catalog, req: JsonRpcRequest): JsonRpcRes
 
   return createError(req.id, -32601, `Unknown method: ${req.method}`);
 }
+
+export interface FramedMessage {
+  payload: string;
+  framing: "content-length" | "ndjson";
+}
+
+export function extractFrames(input: string): { frames: FramedMessage[]; rest: string } {
+  const frames: FramedMessage[] = [];
+  let rest = input;
+
+  while (rest.length > 0) {
+    if (rest.startsWith("Content-Length:")) {
+      const headerEnd = rest.indexOf("\r\n\r\n");
+      if (headerEnd === -1) break;
+      const header = rest.slice(0, headerEnd);
+      const match = /Content-Length:\s*(\d+)/i.exec(header);
+      if (!match) {
+        rest = rest.slice(headerEnd + 4);
+        continue;
+      }
+      const len = Number(match[1]);
+      const bodyStart = headerEnd + 4;
+      const remainingBuf = Buffer.from(rest.slice(bodyStart), "utf8");
+      if (remainingBuf.length < len) break;
+      const payload = remainingBuf.subarray(0, len).toString("utf8");
+      rest = remainingBuf.subarray(len).toString("utf8");
+      frames.push({ payload, framing: "content-length" });
+    } else {
+      const nl = rest.indexOf("\n");
+      if (nl === -1) break;
+      const line = rest.slice(0, nl).trim();
+      rest = rest.slice(nl + 1);
+      if (line) frames.push({ payload: line, framing: "ndjson" });
+    }
+  }
+
+  return { frames, rest };
+}
+
+export function encodeFrame(response: JsonRpcResponse, framing: "content-length" | "ndjson"): string {
+  const json = JSON.stringify(response);
+  if (framing === "content-length") {
+    return `Content-Length: ${Buffer.byteLength(json, "utf8")}\r\n\r\n${json}`;
+  }
+  return json + "\n";
+}

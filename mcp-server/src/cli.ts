@@ -2,7 +2,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalog, resolveRepoRoot, validateRegistry } from "./catalog.ts";
-import { handleRequest, type JsonRpcRequest } from "./server.ts";
+import { encodeFrame, extractFrames, handleRequest, type JsonRpcRequest } from "./server.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = resolveRepoRoot(__dirname);
@@ -26,17 +26,16 @@ let buffer = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk: string) => {
   buffer += chunk;
-  const lines = buffer.split("\n");
-  buffer = lines.pop() ?? "";
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
+  const { frames, rest } = extractFrames(buffer);
+  buffer = rest;
+  for (const frame of frames) {
     try {
-      const req = JSON.parse(trimmed) as JsonRpcRequest;
+      const req = JSON.parse(frame.payload) as JsonRpcRequest;
       const res = handleRequest(catalog, req);
-      if (res) process.stdout.write(JSON.stringify(res) + "\n");
+      if (res) process.stdout.write(encodeFrame(res, frame.framing));
     } catch {
-      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }) + "\n");
+      const errRes = { jsonrpc: "2.0" as const, id: null, error: { code: -32700, message: "Parse error" } };
+      process.stdout.write(encodeFrame(errRes, frame.framing));
     }
   }
 });
