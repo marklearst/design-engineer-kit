@@ -1,0 +1,100 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadCatalog, getEntryById, filterEntries } from "../src/catalog.ts";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, "../..");
+
+test("loadCatalog loads all 10 agents and 30 skills from disk", () => {
+  const catalog = loadCatalog(repoRoot);
+  assert.equal(catalog.agents.length, 10);
+  assert.equal(catalog.skills.length, 30);
+});
+
+test("getEntryById finds agent and skill entries cleanly", () => {
+  const catalog = loadCatalog(repoRoot);
+  const agent = getEntryById(catalog.agents, "token-architect");
+  assert.ok(agent);
+  assert.equal(agent.category, "systems");
+
+  const skill = getEntryById(catalog.skills, "anti-ai-slop-ui-pass");
+  assert.ok(skill);
+  assert.equal(skill.category, "accessibility-and-craft");
+});
+
+test("filterEntries filters by category and tag", () => {
+  const catalog = loadCatalog(repoRoot);
+  const motionSkills = filterEntries(catalog.skills, { category: "motion-and-interaction" });
+  assert.equal(motionSkills.length, 6);
+  const dtcgSkills = filterEntries(catalog.skills, { tag: "dtcg" });
+  assert.ok(dtcgSkills.length >= 2);
+});
+
+import { searchCatalog } from "../src/catalog.ts";
+
+test("searchCatalog ranks exact id and tag matches highest", () => {
+  const catalog = loadCatalog(repoRoot);
+  const hits = searchCatalog(catalog, "spring physics");
+  assert.ok(hits.length > 0);
+  assert.equal(hits[0].entry.id, "spring-physics-calibration");
+
+  const agentOnly = searchCatalog(catalog, "wcag", { kind: "agent" });
+  assert.ok(agentOnly.length > 0);
+  assert.equal(agentOnly[0].entry.id, "a11y-auditor");
+});
+
+import { validateRegistry } from "../src/catalog.ts";
+
+test("validateRegistry passes with zero errors across all 10 agents and 30 skills", () => {
+  const report = validateRegistry(repoRoot);
+  assert.equal(report.ok, true, report.errors.join("; "));
+  assert.equal(report.agentCount, 10);
+  assert.equal(report.skillCount, 30);
+  assert.deepEqual(report.errors, []);
+});
+
+import { handleRequest, extractFrames, encodeFrame } from "../src/server.ts";
+
+test("MCP JSON-RPC handlers serve initialize, tools/list, and tools/call", () => {
+  const catalog = loadCatalog(repoRoot);
+
+  const initRes = handleRequest(catalog, { jsonrpc: "2.0", id: 1, method: "initialize" });
+  assert.equal(initRes?.result.serverInfo.name, "design-engineer-kit");
+
+  const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.equal(listRes?.result.tools.length, 6);
+
+  const agentsRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "list_agents", arguments: { category: "systems" } }
+  });
+  const parsedAgents = JSON.parse(agentsRes?.result.content[0].text);
+  assert.equal(parsedAgents.count, 3);
+
+  const searchRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 4,
+    method: "tools/call",
+    params: { name: "search_toolkit", arguments: { query: "codemod" } }
+  });
+  const parsedSearch = JSON.parse(searchRes?.result.content[0].text);
+  assert.ok(parsedSearch.count >= 2);
+});
+
+test("extractFrames and encodeFrame round-trip Content-Length and NDJSON", () => {
+  const msg = { jsonrpc: "2.0", id: 9, result: { ok: true } };
+  const cl = encodeFrame(msg, "content-length");
+  const parsedCl = extractFrames(cl);
+  assert.equal(parsedCl.frames.length, 1);
+  assert.equal(parsedCl.frames[0].framing, "content-length");
+  assert.deepEqual(JSON.parse(parsedCl.frames[0].payload), msg);
+
+  const nd = encodeFrame(msg, "ndjson");
+  const parsedNd = extractFrames(nd);
+  assert.equal(parsedNd.frames.length, 1);
+  assert.equal(parsedNd.frames[0].framing, "ndjson");
+});

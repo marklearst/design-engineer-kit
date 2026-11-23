@@ -1,6 +1,6 @@
 {
   "name": "design-engineer-kit",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Specialist agents, skills, and MCP catalog for Principal Design Engineers and Design Systems teams.",
   "author": {
     "name": "Mark Learst",
@@ -50,5 +50,13 @@
     "./skills/streaming-ai-interface-ux",
     "./skills/human-in-the-loop-review-ui",
     "./skills/storybook-interaction-tests"
-  ]
+  ],
+  "mcpServers": {
+    "design-engineer-kit": {
+      "command": "node",
+      "args": [
+        "./mcp-server/src/cli.ts"
+      ]
+    }
+  }
 }
