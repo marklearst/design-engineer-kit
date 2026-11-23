@@ -157,3 +157,15 @@ test("stdio server returns -32700 parse errors for malformed JSON", () => {
   assert.equal(parsed.id, null);
 });
 
+test("extractFrames keeps partial frames in rest until the full payload arrives", () => {
+  const msg = { jsonrpc: "2.0", id: 90, result: { ok: true } };
+  const framed = encodeFrame(msg, "content-length");
+  const partial = extractFrames(framed.slice(0, framed.length - 5));
+  assert.equal(partial.frames.length, 0);
+  assert.equal(partial.rest, framed.slice(0, framed.length - 5));
+
+  const two = extractFrames(encodeFrame(msg, "ndjson") + '{"jsonrpc":"2.0","id":91');
+  assert.equal(two.frames.length, 1);
+  assert.equal(two.rest, '{"jsonrpc":"2.0","id":91');
+});
+
