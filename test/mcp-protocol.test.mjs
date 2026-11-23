@@ -150,3 +150,10 @@ test("stdio server answers NDJSON and Content-Length requests with matching fram
   assert.equal(JSON.parse(parsed.frames[0].payload).result.serverInfo.name, "design-engineer-kit");
 });
 
+test("stdio server returns -32700 parse errors for malformed JSON", () => {
+  const res = runCli([], "not json\n");
+  const parsed = JSON.parse(res.stdout.trim());
+  assert.equal(parsed.error.code, -32700);
+  assert.equal(parsed.id, null);
+});
+
