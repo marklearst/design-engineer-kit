@@ -176,3 +176,21 @@ test("paired agent references point at real specialist agents", () => {
     assert.ok(agentIds.has(match[1]), `${skill.relPath}: paired agent ${match[1]} does not exist`);
   }
 });
+
+test("each agent includes its specialist review section", () => {
+  const expected = {
+    "token-architect": "Output Format",
+    "component-api-reviewer": "React 19 Review Matrix",
+    "a11y-auditor": "WCAG 2.2 Specific Checks",
+    "motion-choreographer": "Spring Guardrails",
+    "ui-craft-critic": "High-Signal Anti-Patterns to Flag",
+  };
+  const agents = new Map(listAgents().map((a) => [a.id, a]));
+  assert.equal(agents.size, 10, "expected 10 specialist agents");
+  for (const [id, section] of Object.entries(expected)) {
+    const agent = agents.get(id);
+    const lines = sectionLines(agent.body, section);
+    assert.ok(lines, agent.relPath + ": missing specialist section ## " + section);
+    assert.ok(lines.join("\n").trim().length >= 80, agent.relPath + ": ## " + section + " is too thin");
+  }
+});
