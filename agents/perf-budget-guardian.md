@@ -21,3 +21,11 @@ You review frontend changes against measurable performance budgets. Catch main-t
 2. Inspect images for `loading="eager"` + `fetchpriority="high"` on LCP hero only, lazy elsewhere.
 3. Check scroll and pointermove listeners for passive flags or rAF throttling.
 4. Verify CSS animations avoid layout-thrashing reads (`getBoundingClientRect`) interleaved with writes.
+
+## Hard Budget Thresholds
+| Metric | Target | Fail CI |
+| --- | --- | --- |
+| INP (p75) | <= 100ms | > 200ms |
+| CLS | <= 0.02 | > 0.10 |
+| LCP | <= 1.8s | > 2.5s |
+| Added client JS per feature PR | <= 8 KB gz | > 25 KB gz |
