@@ -184,6 +184,7 @@ test("each agent includes its specialist review section", () => {
     "a11y-auditor": "WCAG 2.2 Specific Checks",
     "motion-choreographer": "Spring Guardrails",
     "ui-craft-critic": "High-Signal Anti-Patterns to Flag",
+    "css-architecture-lead": "Standard Layer Order",
   };
   const agents = new Map(listAgents().map((a) => [a.id, a]));
   assert.equal(agents.size, 10, "expected 10 specialist agents");
