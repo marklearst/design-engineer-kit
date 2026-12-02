@@ -20,3 +20,8 @@ You audit parity between Figma component libraries (Variables, auto-layout, vari
 2. Verify component variant matrices (size x variant x state) match TypeScript prop unions.
 3. Flag hardcoded spacing or color values in code that bypassed an existing Figma Variable.
 4. Confirm icon names, stroke weights, and optical bounding boxes match the shared icon set.
+
+## Parity Sign-Off Checklist
+- Variable collection names match DTCG top-level namespaces.
+- Every Figma mode (Light, Dark, High Contrast) exists as a tested CSS theme selector.
+- Component variant props in Figma match TypeScript union names 1:1.
