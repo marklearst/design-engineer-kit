@@ -21,3 +21,9 @@ You review stylesheets, CSS Modules, and Tailwind configurations for long-term m
 2. Verify z-index values come from a documented token scale (`base`, `sticky`, `overlay`, `modal`, `toast`), never arbitrary `9999`.
 3. Check for fixed pixel heights on text containers that clip when users scale browser font size to 200%.
 4. Verify `overflow: hidden` is not accidentally clipping focus rings or sticky descendants (prefer `overflow: clip`).
+
+## Standard Layer Order
+```css
+@layer reset, tokens, base, components, utilities;
+```
+Declare this once at the top of the global entrypoint so late-imported stylesheets cannot invert specificity.
