@@ -52,3 +52,7 @@ npm run test:agents
 - Rules cite exact values (contrast ratios, milliseconds, pixel targets, spring constants).
 - Checklists are ordered the way a reviewer would actually inspect a PR.
 - No marketing language, filler introductions, or motivational closings.
+
+## Specialist sections
+
+Each agent ends with a specialist section, such as the output format, spring guardrails, or hard budget thresholds. The agent suite checks that every agent keeps its specialist section and that the section is not empty.
