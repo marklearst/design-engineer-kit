@@ -276,3 +276,11 @@ export function validateRegistry(rootDir: string): ValidationReport {
     errors
   };
 }
+
+export function assertValidFrontmatter(filePath: string, data: Record<string, string | string[]>): string[] {
+  const issues: string[] = [];
+  if (!data.name) issues.push(`${filePath}: missing frontmatter "name"`);
+  if (!data.description) issues.push(`${filePath}: missing frontmatter "description"`);
+  if (!data.category) issues.push(`${filePath}: missing frontmatter "category"`);
+  return issues;
+}

@@ -39,3 +39,7 @@ Both use the same frontmatter keys: `name`, `description`, `category`, and `tags
 
 Errors follow JSON-RPC conventions: unknown methods return `-32601`, unknown tools or invalid resource URIs return `-32602`, and malformed JSON on stdio returns `-32700`. Missing tool arguments, such as an empty search query or an unknown entry id, return a normal tool result with `isError: true`.
 
+
+## Error handling
+
+Unknown JSON-RPC methods return -32601. Unknown tools and invalid resource URIs return -32602. Malformed JSON on stdio returns -32700. Tool-level problems, such as an empty search query or an unknown entry id, return a successful JSON-RPC response whose result sets isError to true.

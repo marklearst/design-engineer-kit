@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadCatalog, resolveRepoRoot, validateRegistry } from "./catalog.ts";
+import { loadCatalog, resolveRepoRoot, searchCatalog, validateRegistry } from "./catalog.ts";
 import { encodeFrame, extractFrames, handleRequest, type JsonRpcRequest } from "./server.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,6 +18,26 @@ if (args.includes("--check")) {
     for (const err of report.errors) console.error(`  - ${err}`);
     process.exit(1);
   }
+}
+
+if (args.includes("--list")) {
+  const catalog = loadCatalog(rootDir);
+  console.log(`Agents (${catalog.agents.length}):`);
+  for (const a of catalog.agents) console.log(`  - ${a.id} [${a.category}]`);
+  console.log(`Skills (${catalog.skills.length}):`);
+  for (const s of catalog.skills) console.log(`  - ${s.id} [${s.category}]`);
+  process.exit(0);
+}
+
+const searchIdx = args.indexOf("--search");
+if (searchIdx !== -1) {
+  const query = args.slice(searchIdx + 1).join(" ").trim();
+  const catalog = loadCatalog(rootDir);
+  const hits = searchCatalog(catalog, query, { limit: 10 });
+  for (const { entry, score } of hits) {
+    console.log(`[${entry.kind}] ${entry.id} (score ${score}) — ${entry.description}`);
+  }
+  process.exit(0);
 }
 
 const catalog = loadCatalog(rootDir);
