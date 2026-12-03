@@ -169,3 +169,17 @@ test("extractFrames keeps partial frames in rest until the full payload arrives"
   assert.equal(two.rest, '{"jsonrpc":"2.0","id":91');
 });
 
+test("CLI --list and --search expose every agent and skill", () => {
+  const list = runCli(["--list"]);
+  assert.equal(list.status, 0);
+  const agentLines = list.stdout.split("\n").filter((l) => /^\s+- /.test(l));
+  assert.equal(agentLines.length, 40);
+
+  const search = runCli(["--search", "SPRING"]);
+  assert.equal(search.status, 0);
+  assert.match(search.stdout.split("\n")[0], /^\[skill\] spring-physics-calibration/);
+
+  const empty = runCli(["--search", ""]);
+  assert.equal(empty.status, 0);
+  assert.equal(empty.stdout.trim(), "");
+});
