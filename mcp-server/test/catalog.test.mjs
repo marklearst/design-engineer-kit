@@ -98,3 +98,14 @@ test("extractFrames and encodeFrame round-trip Content-Length and NDJSON", () =>
   assert.equal(parsedNd.frames.length, 1);
   assert.equal(parsedNd.frames[0].framing, "ndjson");
 });
+
+import { execFileSync } from "node:child_process";
+
+test("CLI --check and --list exit 0 with expected counts", () => {
+  const checkOut = execFileSync(process.execPath, [path.join(repoRoot, "mcp-server/src/cli.ts"), "--check"], { encoding: "utf8" });
+  assert.match(checkOut, /10 agents and 30 skills validated with 0 errors/);
+
+  const listOut = execFileSync(process.execPath, [path.join(repoRoot, "mcp-server/src/cli.ts"), "--list"], { encoding: "utf8" });
+  assert.match(listOut, /Agents \(10\):/);
+  assert.match(listOut, /Skills \(30\):/);
+});
