@@ -18,3 +18,8 @@ Use when building or cleaning up a typography token scale across marketing pages
 
 ## Verification
 - Resize browser font-size preference to 200%; ensure zero clipped lines or overlapping labels.
+
+## Fluid Scale Reference
+- `display`: `clamp(2.25rem, 1.8rem + 2vw, 3.5rem)`, line-height `1.06`, tracking `-0.03em`
+- `h1`: `clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem)`, line-height `1.14`, tracking `-0.02em`
+- `body`: `1rem`, line-height `1.55`, tracking `0em`
