@@ -18,3 +18,6 @@ Use for multi-part widgets like Tabs, Accordion, Dialog, Popover, Select, and Me
 
 ## Verification
 - Confirm consumers can reorder, wrap, or omit optional sub-components without breaking ARIA linkage.
+
+## Performance Note
+Split frequently changing state (active hover index) from stable dispatch/config callbacks into separate Contexts so static triggers do not re-render on every pointer move.
