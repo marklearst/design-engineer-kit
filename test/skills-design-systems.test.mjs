@@ -138,3 +138,16 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
   }
 });
 
+test(LABEL + ": refinement sections added during review are present and non-empty", () => {
+  const expected = {
+  "token-breaking-change-diff": "SemVer Matrix",
+  };
+  const skills = new Map(inCategory().map((s) => [s.id, s]));
+  for (const [id, section] of Object.entries(expected)) {
+    const skill = skills.get(id);
+    assert.ok(skill, "missing skill " + id + " in " + CATEGORY);
+    const lines = sectionLines(skill.body, section);
+    assert.ok(lines, skill.relPath + ": missing refinement section ## " + section);
+    assert.ok(lines.join("\n").trim().length >= 40, skill.relPath + ": ## " + section + " is too thin");
+  }
+});
