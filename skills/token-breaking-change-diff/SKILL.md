@@ -18,3 +18,10 @@ Use in PR review or CI whenever token JSON or generated CSS variables change.
 
 ## Verification
 - Run an automated JSON diff between base branch and PR head; fail CI on unclassified removals.
+
+## SemVer Matrix
+| Change | Bump | Required Artifact |
+| --- | --- | --- |
+| New semantic token | Minor | Docs entry |
+| Deprecated alias added | Minor | `$extensions.deprecated` metadata |
+| Token removed or renamed | Major | Migration map + AST codemod |
