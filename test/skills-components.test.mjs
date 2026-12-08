@@ -142,6 +142,7 @@ test(LABEL + ": refinement sections added during review are present and non-empt
   const expected = {
   "controlled-uncontrolled-state": "Hook Signature",
   "accessible-dialog-drawer": "Focus Return Guard",
+  "command-palette-ergonomics": "ARIA Wiring"
   };
   const skills = new Map(inCategory().map((s) => [s.id, s]));
   for (const [id, section] of Object.entries(expected)) {
