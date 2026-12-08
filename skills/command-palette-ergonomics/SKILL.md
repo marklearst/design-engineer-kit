@@ -18,3 +18,8 @@ Use when building global Cmd+K / Ctrl+K navigation, quick actions, or searchable
 
 ## Verification
 - Navigate results with Up/Down/Home/End, execute with Enter, dismiss with Escape, and verify screen reader announces active option and result count.
+
+## ARIA Wiring
+- Input: `role="combobox"`, `aria-expanded="true"`, `aria-controls="cmd-list"`, `aria-activedescendant={activeOptionId}`.
+- List: `id="cmd-list"`, `role="listbox"`.
+- Row: `id={optionId}`, `role="option"`, `aria-selected={isActive}`.
