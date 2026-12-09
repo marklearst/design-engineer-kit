@@ -18,3 +18,16 @@ Use on horizontal tab strips, scrollable code blocks, sticky top headers, and fl
 
 ## Verification
 - Verify zero fade appears when content fits without scrolling, and both fades behave properly on resize.
+
+## Mask Pattern
+```css
+.scroll-strip {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-start, 0px),
+    black calc(100% - var(--fade-end, 24px)),
+    transparent
+  );
+}
+```
