@@ -18,3 +18,11 @@ Use when tuning interactive UI motion in CSS/JS spring engines, Motion, or custo
 
 ## Verification
 - Toggle states rapidly 10 times; verify smooth velocity handoff without overshoot clipping adjacent controls.
+
+## Preset Table
+| Interaction | Stiffness | Damping | Mass |
+| --- | --- | --- | --- |
+| Segmented pill / toggle | 480 | 36 | 1 |
+| Popover / menu enter | 380 | 32 | 1 |
+| Drawer / sheet settle | 320 | 30 | 1 |
+| Fast exit / dismiss | 600 | 42 | 1 |
