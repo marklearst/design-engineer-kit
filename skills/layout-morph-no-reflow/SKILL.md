@@ -18,3 +18,9 @@ Use for expandable cards, inline disclosures, segmented control pills, and dynam
 
 ## Verification
 - Record a Chrome Performance trace; verify zero purple Layout events during the transition frames.
+
+## FLIP Checklist
+1. **First:** read `getBoundingClientRect()` before state update.
+2. **Last:** commit state and read final rect in `useLayoutEffect`.
+3. **Invert:** apply inverse `translate` / `scale` with `transform-origin: top left`.
+4. **Play:** release to identity transform on the next frame.
