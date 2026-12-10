@@ -142,6 +142,7 @@ test(LABEL + ": refinement sections added during review are present and non-empt
   const expected = {
   "spring-physics-calibration": "Preset Table",
   "reduced-motion-parity": "CSS Guard",
+  "tactile-hit-targets": "Invisible Hit-Area Expansion"
   };
   const skills = new Map(inCategory().map((s) => [s.id, s]));
   for (const [id, section] of Object.entries(expected)) {
