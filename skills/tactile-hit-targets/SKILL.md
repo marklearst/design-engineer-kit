@@ -18,3 +18,15 @@ Use for icon buttons, close buttons, slider thumbs, checkboxes, and compact tool
 
 ## Verification
 - Inspect computed hit boxes in DevTools on both desktop and mobile emulation; confirm zero overlap between neighboring controls.
+
+## Invisible Hit-Area Expansion
+```css
+.icon-btn {
+  position: relative;
+}
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+```
