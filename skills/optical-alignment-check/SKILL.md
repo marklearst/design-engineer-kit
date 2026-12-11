@@ -18,3 +18,10 @@ Use during final visual polish of buttons, badges, navbars, and hero headings.
 
 ## Verification
 - Draw a vertical guide down the left margin at 200% zoom and check glyph stems, not just CSS box edges.
+
+## Quick Offset Reference
+| Element | Typical Optical Adjustment |
+| --- | --- |
+| Play triangle inside circle | `translateX(+1.5px)` |
+| 16px icon beside 14px uppercase label | `translateY(-0.5px)` |
+| 56px+ display heading left edge | `margin-inline-start: -0.04em` |
