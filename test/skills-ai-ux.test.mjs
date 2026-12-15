@@ -142,6 +142,7 @@ test(LABEL + ": refinement sections added during review are present and non-empt
   const expected = {
   "playwright-visual-a11y-ci": "Axe Tag Preset",
   "human-in-the-loop-review-ui": "Optimistic Undo Pattern",
+  "storybook-interaction-tests": "Keyboard Assertion Pattern"
   };
   const skills = new Map(inCategory().map((s) => [s.id, s]));
   for (const [id, section] of Object.entries(expected)) {
