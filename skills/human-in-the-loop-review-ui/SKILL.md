@@ -18,3 +18,6 @@ Use for AI-suggested edits, automated triage queues, agent tool approvals, and m
 
 ## Verification
 - Triage 10 mixed items using keyboard only, undo one decision, and verify exact state restoration.
+
+## Optimistic Undo Pattern
+Apply the review decision immediately in local state, hold the commit timer for 5000ms while showing an accessible Undo action in a polite toast, and flush immediately on page unload.
