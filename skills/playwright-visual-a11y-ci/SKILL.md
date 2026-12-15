@@ -18,3 +18,10 @@ Use to guard component libraries and portfolios against silent accessibility reg
 
 ## Verification
 - Introduce an intentional contrast or missing-label bug locally and confirm the CI test catches it cleanly.
+
+## Axe Tag Preset
+```ts
+new AxeBuilder({ page })
+  .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+  .analyze();
+```
