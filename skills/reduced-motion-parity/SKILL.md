@@ -18,3 +18,15 @@ Use on every animated component, page transition, scroll effect, and canvas micr
 
 ## Verification
 - Toggle macOS Reduce Motion or Chrome DevTools Emulate CSS media feature `prefers-reduced-motion: reduce` and walk every flow.
+
+## CSS Guard
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```

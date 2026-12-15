@@ -18,3 +18,8 @@ Use for composite widgets where Tab should enter once and Arrow keys move inside
 
 ## Verification
 - Tab into the group, verify a single Tab stop exits the group, and test Arrow/Home/End with disabled middle items.
+
+## State Transition
+- Initial mount: active item `tabIndex=0`, all siblings `tabIndex=-1`.
+- `ArrowRight`: find next non-disabled index (wrapping modulo length), update `tabIndex=0`, call `.focus()`.
+- `Tab`: browser leaves the composite widget cleanly in one stop.

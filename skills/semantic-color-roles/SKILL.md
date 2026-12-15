@@ -19,3 +19,10 @@ Use when defining or auditing color palettes for light mode, dark mode, or high-
 ## Verification
 - Test every `text.*` against `surface.canvas`, `surface.raised`, and `surface.overlay`.
 - Verify `accent.solid` + `accent.onSolid` meets >= 4.5:1 for button labels.
+
+## Example OKLCH Dark-Mode Pairs
+| Token | Value | Contrast vs Canvas |
+| --- | --- | --- |
+| `color.surface.canvas` | `oklch(0.14 0.005 260)` | base |
+| `color.text.primary` | `oklch(0.95 0.004 260)` | ~16.1:1 |
+| `color.text.muted` | `oklch(0.72 0.008 260)` | ~7.4:1 |

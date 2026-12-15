@@ -18,3 +18,10 @@ Use when one component library serves multiple products, white-label tenants, or
 
 ## Verification
 - Render two brands side-by-side in one page; confirm zero style leakage between subtrees.
+
+## Attribute Scoping Pattern
+```css
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+```
+Setting `color-scheme` per subtree ensures native scrollbars and form controls match the scoped theme.

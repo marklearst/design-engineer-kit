@@ -138,3 +138,19 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
   }
 });
 
+test(LABEL + ": refinement sections added during review are present and non-empty", () => {
+  const expected = {
+  "semantic-color-roles": "Example OKLCH Dark-Mode Pairs",
+  "type-scale-rhythm": "Fluid Scale Reference",
+  "token-breaking-change-diff": "SemVer Matrix",
+  "multi-brand-theming": "Attribute Scoping Pattern"
+  };
+  const skills = new Map(inCategory().map((s) => [s.id, s]));
+  for (const [id, section] of Object.entries(expected)) {
+    const skill = skills.get(id);
+    assert.ok(skill, "missing skill " + id + " in " + CATEGORY);
+    const lines = sectionLines(skill.body, section);
+    assert.ok(lines, skill.relPath + ": missing refinement section ## " + section);
+    assert.ok(lines.join("\n").trim().length >= 40, skill.relPath + ": ## " + section + " is too thin");
+  }
+});

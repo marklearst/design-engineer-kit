@@ -18,3 +18,13 @@ Use on every interactive design system primitive so docs double as executable re
 
 ## Verification
 - Run the Storybook test runner headless in CI and verify every interactive story executes with zero console warnings.
+
+## Keyboard Assertion Pattern
+```ts
+await userEvent.tab();
+await expect(trigger).toHaveFocus();
+await userEvent.keyboard("{Enter}");
+await expect(canvas.getByRole("dialog")).toBeVisible();
+await userEvent.keyboard("{Escape}");
+await expect(trigger).toHaveFocus();
+```

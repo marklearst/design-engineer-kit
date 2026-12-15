@@ -18,3 +18,9 @@ Use when designing cards, popovers, dropdowns, sticky headers, and modals across
 
 ## Verification
 - Inspect a modal over a raised card over the page canvas in both themes; all three planes must read immediately without harsh outlines.
+
+## Dark-Mode Tonal Ladder (OKLCH)
+- `canvas`: L `0.13`
+- `raised`: L `0.17` + `inset 0 1px 0 oklch(1 0 0 / 0.06)`
+- `overlay`: L `0.21` + `inset 0 0 0 1px oklch(1 0 0 / 0.09)`
+- `floating`: L `0.24` + ambient drop shadow

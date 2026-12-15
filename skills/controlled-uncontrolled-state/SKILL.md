@@ -18,3 +18,12 @@ Use for every stateful primitive: Disclosure, Tabs, Slider, Dialog, Switch, and 
 
 ## Verification
 - Unit-test both controlled and uncontrolled usage, including external state resets and rapid toggles.
+
+## Hook Signature
+```ts
+export function useControllableState<T>(params: {
+  value?: T;
+  defaultValue: T;
+  onChange?: (next: T) => void;
+}): readonly [T, (next: T) => void];
+```

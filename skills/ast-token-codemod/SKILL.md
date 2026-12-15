@@ -18,3 +18,10 @@ Use whenever a design system ships a breaking token or component prop rename acr
 
 ## Verification
 - Run fixture tests covering CSS Modules, inline style objects, TS token imports, and comment strings that must stay untouched.
+
+## Dry-Run Contract
+Always run `--dry` first and print:
+- files scanned
+- files modified
+- token replacements applied
+- skipped dynamic references requiring manual review

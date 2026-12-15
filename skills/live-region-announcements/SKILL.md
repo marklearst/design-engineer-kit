@@ -18,3 +18,7 @@ Use for toast notifications, search result counts, form save confirmations, and 
 
 ## Verification
 - Test with VoiceOver (macOS) or NVDA and confirm each state change announces once, cleanly.
+
+## Queue Rules
+- Never put two `aria-live="assertive"` regions active at the same time; the second interrupts and truncates the first.
+- Clear transient polite messages after 1500ms so re-triggering the identical string ("Copied") announces again.

@@ -19,3 +19,6 @@ Use when implementing modals, confirmation dialogs, command sheets, or mobile dr
 
 ## Verification
 - Open via keyboard Enter, Tab past the last control to verify wrap, press Escape, confirm focus lands back on the trigger.
+
+## Focus Return Guard
+If the original trigger unmounted while the dialog was open (e.g., deleting the row that opened the modal), pass an explicit `finalFocusRef` fallback so focus never drops to `document.body`.

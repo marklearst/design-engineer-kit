@@ -18,3 +18,6 @@ Use when clicks, search inputs, or filter toggles feel sluggish (> 100ms) or fai
 
 ## Verification
 - Throttle CPU 4x in Chrome DevTools Performance panel and verify key interactions paint within 100ms.
+
+## Long Animation Frames (LoAF)
+Inspect `performance.getEntriesByType("long-animation-frame")` in staging to attribute > 50ms frames directly to script URLs, function names, and style/layout duration.
