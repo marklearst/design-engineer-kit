@@ -141,6 +141,7 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
   "playwright-visual-a11y-ci": "Axe Tag Preset",
+  "human-in-the-loop-review-ui": "Optimistic Undo Pattern",
   };
   const skills = new Map(inCategory().map((s) => [s.id, s]));
   for (const [id, section] of Object.entries(expected)) {
