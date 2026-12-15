@@ -140,6 +140,8 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
+  "semantic-color-roles": "Example OKLCH Dark-Mode Pairs",
+  "type-scale-rhythm": "Fluid Scale Reference",
   "token-breaking-change-diff": "SemVer Matrix",
   "multi-brand-theming": "Attribute Scoping Pattern"
   };
