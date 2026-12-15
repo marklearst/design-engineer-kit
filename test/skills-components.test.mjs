@@ -140,6 +140,7 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
+  "compound-component-api": "Performance Note",
   "controlled-uncontrolled-state": "Hook Signature",
   "accessible-dialog-drawer": "Focus Return Guard",
   "command-palette-ergonomics": "ARIA Wiring"

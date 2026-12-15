@@ -140,6 +140,9 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
+  "roving-tabindex-keyboard": "State Transition",
+  "live-region-announcements": "Queue Rules",
+  "optical-alignment-check": "Quick Offset Reference",
   "dark-light-surface-elevation": "Dark-Mode Tonal Ladder (OKLCH)"
   };
   const skills = new Map(inCategory().map((s) => [s.id, s]));

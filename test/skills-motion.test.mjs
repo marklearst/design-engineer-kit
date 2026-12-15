@@ -141,6 +141,8 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
   "spring-physics-calibration": "Preset Table",
+  "scroll-linked-edge-fades": "Mask Pattern",
+  "layout-morph-no-reflow": "FLIP Checklist",
   "reduced-motion-parity": "CSS Guard",
   "tactile-hit-targets": "Invisible Hit-Area Expansion"
   };

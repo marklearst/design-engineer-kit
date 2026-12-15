@@ -140,6 +140,8 @@ test(LABEL + ": skill ids do not collide with other categories", () => {
 
 test(LABEL + ": refinement sections added during review are present and non-empty", () => {
   const expected = {
+  "inp-responsiveness-audit": "Long Animation Frames (LoAF)",
+  "ast-token-codemod": "Dry-Run Contract",
   "playwright-visual-a11y-ci": "Axe Tag Preset",
   "human-in-the-loop-review-ui": "Optimistic Undo Pattern",
   "storybook-interaction-tests": "Keyboard Assertion Pattern"
