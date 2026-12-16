@@ -203,3 +203,10 @@ test("resources/read rejects unknown resource URIs with -32602", () => {
   assert.match(unknownAgent.error.message, /Unknown agent resource/);
 });
 
+test("resources/read rejects malformed, foreign, and missing URIs with -32602", () => {
+  for (const params of [{ uri: "file:///etc/passwd" }, { uri: "dek://skills/" }, { uri: "dek://tokens/x" }, {}]) {
+    const res = handleRequest(catalog, { jsonrpc: "2.0", id: 52, method: "resources/read", params });
+    assert.equal(res.error?.code, -32602, `expected -32602 for ${JSON.stringify(params)}`);
+  }
+});
+
