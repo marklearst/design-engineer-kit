@@ -133,3 +133,73 @@ test("search returns zero hits for terms that match nothing", () => {
   assert.deepEqual(res.hits, []);
 });
 
+test("stdio server answers NDJSON and Content-Length requests with matching framing", () => {
+  const ndjson = runCli([], '{"jsonrpc":"2.0","id":80,"method":"tools/list"}\n');
+  assert.equal(ndjson.status, 0);
+  const ndLines = ndjson.stdout.trim().split("\n");
+  assert.equal(ndLines.length, 1);
+  assert.equal(JSON.parse(ndLines[0]).result.tools.length, 6);
+
+  const payload = JSON.stringify({ jsonrpc: "2.0", id: 81, method: "initialize" });
+  const framed = `Content-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`;
+  const cl = runCli([], framed);
+  assert.equal(cl.status, 0);
+  assert.match(cl.stdout, /^Content-Length: \d+\r\n\r\n/);
+  const parsed = extractFrames(cl.stdout);
+  assert.equal(parsed.frames[0].framing, "content-length");
+  assert.equal(JSON.parse(parsed.frames[0].payload).result.serverInfo.name, "design-engineer-kit");
+});
+
+test("stdio server returns -32700 parse errors for malformed JSON", () => {
+  const res = runCli([], "not json\n");
+  const parsed = JSON.parse(res.stdout.trim());
+  assert.equal(parsed.error.code, -32700);
+  assert.equal(parsed.id, null);
+});
+
+test("extractFrames keeps partial frames in rest until the full payload arrives", () => {
+  const msg = { jsonrpc: "2.0", id: 90, result: { ok: true } };
+  const framed = encodeFrame(msg, "content-length");
+  const partial = extractFrames(framed.slice(0, framed.length - 5));
+  assert.equal(partial.frames.length, 0);
+  assert.equal(partial.rest, framed.slice(0, framed.length - 5));
+
+  const two = extractFrames(encodeFrame(msg, "ndjson") + '{"jsonrpc":"2.0","id":91');
+  assert.equal(two.frames.length, 1);
+  assert.equal(two.rest, '{"jsonrpc":"2.0","id":91');
+});
+
+test("CLI --list and --search expose every agent and skill", () => {
+  const list = runCli(["--list"]);
+  assert.equal(list.status, 0);
+  const agentLines = list.stdout.split("\n").filter((l) => /^\s+- /.test(l));
+  assert.equal(agentLines.length, 40);
+
+  const search = runCli(["--search", "SPRING"]);
+  assert.equal(search.status, 0);
+  assert.match(search.stdout.split("\n")[0], /^\[skill\] spring-physics-calibration/);
+
+  const empty = runCli(["--search", ""]);
+  assert.equal(empty.status, 0);
+  assert.equal(empty.stdout.trim(), "");
+});
+test("resources/read rejects unknown resource URIs with -32602", () => {
+  const unknownSkill = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 50,
+    method: "resources/read",
+    params: { uri: "dek://skills/does-not-exist" }
+  });
+  assert.equal(unknownSkill.error.code, -32602);
+  assert.match(unknownSkill.error.message, /Unknown skill resource/);
+
+  const unknownAgent = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 51,
+    method: "resources/read",
+    params: { uri: "dek://agents/does-not-exist" }
+  });
+  assert.equal(unknownAgent.error.code, -32602);
+  assert.match(unknownAgent.error.message, /Unknown agent resource/);
+});
+
