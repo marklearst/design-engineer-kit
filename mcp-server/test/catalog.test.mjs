@@ -109,3 +109,17 @@ test("CLI --check and --list exit 0 with expected counts", () => {
   assert.match(listOut, /Agents \(10\):/);
   assert.match(listOut, /Skills \(30\):/);
 });
+
+test("MCP resources/list and resources/read expose all 40 markdown entries", () => {
+  const catalog = loadCatalog(repoRoot);
+  const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 20, method: "resources/list" });
+  assert.equal(listRes?.result.resources.length, 40);
+
+  const readRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 21,
+    method: "resources/read",
+    params: { uri: "dek://skills/dtcg-token-layering" }
+  });
+  assert.match(readRes?.result.contents[0].text, /DTCG Token Layering/);
+});
