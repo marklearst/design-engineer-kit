@@ -210,3 +210,15 @@ test("resources/read rejects malformed, foreign, and missing URIs with -32602", 
   }
 });
 
+test("resources/read returns markdown for every listed resource", () => {
+  const list = handleRequest(catalog, { jsonrpc: "2.0", id: 53, method: "resources/list" }).result.resources;
+  assert.equal(list.length, 40);
+  for (const resource of list) {
+    assert.match(resource.uri, /^dek:\/\/(agents|skills)\/[a-z0-9-]+$/);
+    assert.equal(resource.mimeType, "text/markdown");
+    const read = handleRequest(catalog, { jsonrpc: "2.0", id: 54, method: "resources/read", params: { uri: resource.uri } });
+    assert.equal(read.result.contents[0].uri, resource.uri);
+    assert.ok(read.result.contents[0].text.length > 100, `${resource.uri}: resource body too short`);
+  }
+});
+
