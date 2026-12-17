@@ -1,0 +1,46 @@
+{
+  "primitive": {
+    "neutral": {
+      "100": {
+        "$type": "color",
+        "$value": "oklch(0.95 0.004 260)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(0.18 0.006 260)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(0.14 0.005 260)"
+      }
+    },
+    "space": {
+      "3": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "16px"
+      }
+    }
+  },
+  "color": {
+    "surface": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{primitive.neutral.900}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      }
+    }
+  }
+}
