@@ -222,3 +222,15 @@ test("resources/read returns markdown for every listed resource", () => {
   }
 });
 
+test("CLI --check --json prints the validation report contract and exits 0", () => {
+  const res = runCli(["--check", "--json"]);
+  assert.equal(res.status, 0, res.stderr);
+  const report = JSON.parse(res.stdout);
+  assert.deepEqual(Object.keys(report).sort(), ["agentCount", "errors", "ok", "skillCount"]);
+  assert.equal(report.ok, true);
+  assert.equal(report.agentCount, 10);
+  assert.equal(report.skillCount, 30);
+  assert.deepEqual(report.errors, []);
+  assert.equal(res.stderr, "");
+});
+
