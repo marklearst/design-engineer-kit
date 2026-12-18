@@ -10,6 +10,10 @@ const args = process.argv.slice(2);
 
 if (args.includes("--check")) {
   const report = validateRegistry(rootDir);
+  if (args.includes("--json")) {
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.ok ? 0 : 1);
+  }
   if (report.ok) {
     console.log(`OK: ${report.agentCount} agents and ${report.skillCount} skills validated with 0 errors.`);
     process.exit(0);
