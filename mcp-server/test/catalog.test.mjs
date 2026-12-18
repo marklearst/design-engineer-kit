@@ -123,3 +123,11 @@ test("MCP resources/list and resources/read expose all 40 markdown entries", () 
   });
   assert.match(readRes?.result.contents[0].text, /DTCG Token Layering/);
 });
+
+test("CLI --check --json returns structured ok report", () => {
+  const out = execFileSync(process.execPath, [path.join(repoRoot, "mcp-server/src/cli.ts"), "--check", "--json"], { encoding: "utf8" });
+  const parsed = JSON.parse(out);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.agentCount, 10);
+  assert.equal(parsed.skillCount, 30);
+});
