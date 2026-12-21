@@ -77,3 +77,24 @@ test("every alias in the fixture resolves to a leaf with a compatible $type", ()
   }
 });
 
+test("sample MCP client config launches the kit server with node", () => {
+  const server = config.mcpServers?.["design-engineer-kit"];
+  assert.ok(server, "examples/mcp-config.json should configure design-engineer-kit");
+  assert.equal(server.command, "node");
+  assert.ok(Array.isArray(server.args));
+  assert.equal(server.args.length, 1);
+  assert.match(server.args[0], /mcp-server\/src\/cli\.ts$/);
+  assert.ok(exists("mcp-server/src/cli.ts"));
+});
+
+test("MCP README documents the tools, resources, and CLI modes the server implements", () => {
+  const readme = readMarkdown("mcp-server/README.md").raw;
+  for (const tool of ["list_agents", "get_agent", "list_skills", "get_skill", "search_toolkit", "validate_registry"]) {
+    assert.ok(readme.includes(`\`${tool}\``), `MCP README should document ${tool}`);
+  }
+  for (const flag of ["--check", "--check --json", "--list", "--search"]) {
+    assert.ok(readme.includes(flag), `MCP README should document ${flag}`);
+  }
+  assert.match(readme, /resources\/list/);
+  assert.match(readme, /resources\/read/);
+});
