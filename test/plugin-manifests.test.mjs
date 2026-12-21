@@ -31,3 +31,25 @@ test("plugin and marketplace metadata name Mark Learst and use the MIT license",
   assert.ok(exists("LICENSE"));
 });
 
+test("plugin.json lists every agent file exactly once and each path exists", () => {
+  const listed = plugin.agents;
+  assert.equal(new Set(listed).size, listed.length, "duplicate agent paths in plugin.json");
+  for (const rel of listed) {
+    assert.match(rel, /^\.\/agents\/[a-z0-9-]+\.md$/);
+    assert.ok(exists(rel.slice(2)), `plugin.json references missing ${rel}`);
+  }
+  const onDisk = listAgents().map((a) => `./${a.relPath}`).sort();
+  assert.deepEqual([...listed].sort(), onDisk);
+});
+
+test("plugin.json lists every skill directory exactly once and each contains SKILL.md", () => {
+  const listed = plugin.skills;
+  assert.equal(new Set(listed).size, listed.length, "duplicate skill paths in plugin.json");
+  for (const rel of listed) {
+    assert.match(rel, /^\.\/skills\/[a-z0-9-]+$/);
+    assert.ok(exists(`${rel.slice(2)}/SKILL.md`), `plugin.json references missing ${rel}/SKILL.md`);
+  }
+  const onDisk = listSkills().map((s) => `./skills/${s.id}`).sort();
+  assert.deepEqual([...listed].sort(), onDisk);
+});
+
