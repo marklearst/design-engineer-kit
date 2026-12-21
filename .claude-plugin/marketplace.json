@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Curated agents, skills, and MCP tooling for Design Engineering, Design Systems, Motion, and WCAG 2.2 AA.",
-    "version": "0.3.0"
+    "version": "1.0.0"
   },
   "plugins": [
     {
