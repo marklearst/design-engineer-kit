@@ -77,3 +77,20 @@ mcp-server/       Stdio MCP server and registry validator CLI
 - `streaming-ai-interface-ux` — Scroll-respecting streams, AbortController, and stability
 - `human-in-the-loop-review-ui` — Diff provenance, keyboard triage, and optimistic undo
 - `storybook-interaction-tests` — Role-based play functions verifying focus and ARIA
+
+## Quickstart
+
+```bash
+# Validate all 10 agents and 30 skills against catalog/registry.json
+npm run check
+
+# Run the MCP server & catalog test suite
+npm test
+
+# Search the toolkit from the terminal
+node mcp-server/src/cli.ts --search "wcag contrast"
+```
+
+## MCP Client Setup
+
+Point Claude Code, Cursor, or any stdio MCP client at `mcp-server/src/cli.ts` (see `examples/mcp-config.json`). Requires Node.js >= 22.6 with zero external runtime dependencies.
