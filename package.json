@@ -1,6 +1,6 @@
 {
   "name": "@marklearst/design-engineer-kit",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Design Engineer specialist agents, skills, plugin manifests, and local MCP server.",
