@@ -15,5 +15,9 @@ jobs:
           node-version: "22"
       - name: Validate registry
         run: npm run check
-      - name: Run MCP tests
+      - name: Run MCP and catalog test suites
         run: npm test
+      - name: Run agent authoring tests
+        run: npm run test:agents
+      - name: Run skill category tests
+        run: npm run test:skills
