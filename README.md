@@ -18,6 +18,7 @@ Built around production frontend craft:
 agents/           10 specialist review and architecture agents
 skills/           30 focused skills (one SKILL.md per directory)
 catalog/          Structured registry index and JSON schema
+docs/             Authoring guides and architecture notes
 mcp-server/       Stdio MCP server and registry validator CLI
 ```
 
