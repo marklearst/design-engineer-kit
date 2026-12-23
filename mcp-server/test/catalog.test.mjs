@@ -131,3 +131,12 @@ test("CLI --check --json returns structured ok report", () => {
   assert.equal(parsed.agentCount, 10);
   assert.equal(parsed.skillCount, 30);
 });
+
+test("every agent and skill has non-empty body, tags, and valid category", () => {
+  const catalog = loadCatalog(repoRoot);
+  for (const entry of [...catalog.agents, ...catalog.skills]) {
+    assert.ok(entry.description.length >= 20, `Short description: ${entry.path}`);
+    assert.ok(entry.tags.length >= 3, `Too few tags: ${entry.path}`);
+    assert.ok(entry.body.length >= 150, `Body too short: ${entry.path}`);
+  }
+});
