@@ -39,7 +39,15 @@ Both use the same frontmatter keys: `name`, `description`, `category`, and `tags
 
 Errors follow JSON-RPC conventions: unknown methods return `-32601`, unknown tools or invalid resource URIs return `-32602`, and malformed JSON on stdio returns `-32700`. Missing tool arguments, such as an empty search query or an unknown entry id, return a normal tool result with `isError: true`.
 
+## Tests
 
-## Error handling
+| Suite | Covers |
+| --- | --- |
+| `mcp-server/test/catalog.test.mjs` | Catalog loading, search ranking, registry validation, core protocol handlers, CLI smoke tests |
+| `test/agents.test.mjs` | Agent frontmatter, required sections, unique ids, cross-references, prompt completeness |
+| `test/skills-*.test.mjs` | Per-category skill structure, checklists, tags, and registry parity |
+| `test/mcp-protocol.test.mjs` | Protocol edge cases, resources, search, category filters, stdio framing, CLI JSON contract |
+| `test/plugin-manifests.test.mjs` | Plugin and marketplace versions, paths, and counts |
+| `test/examples-fixtures.test.mjs` | DTCG token fixture, MCP client config, MCP README coverage |
 
-Unknown JSON-RPC methods return -32601. Unknown tools and invalid resource URIs return -32602. Malformed JSON on stdio returns -32700. Tool-level problems, such as an empty search query or an unknown entry id, return a successful JSON-RPC response whose result sets isError to true.
+`npm test` runs every suite. GitHub Actions runs `npm run check` and `npm test` on pushes to `main` and on pull requests.
