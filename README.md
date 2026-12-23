@@ -94,3 +94,9 @@ node mcp-server/src/cli.ts --search "wcag contrast"
 ## MCP Client Setup
 
 Point Claude Code, Cursor, or any stdio MCP client at `mcp-server/src/cli.ts` (see `examples/mcp-config.json`). Requires Node.js >= 22.6 with zero external runtime dependencies.
+
+## Verification
+
+- `npm run check` validates 10 agents and 30 skills against `catalog/registry.json`.
+- `npm test` runs the full `node:test` suite covering catalog indexing, search ranking, JSON-RPC framing, MCP tools/resources, and CLI output.
+- See `CHANGELOG.md` for v1.0.0 release details.
