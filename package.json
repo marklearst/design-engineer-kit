@@ -11,9 +11,11 @@
   },
   "scripts": {
     "check": "node mcp-server/src/cli.ts --check",
-    "test": "node --test mcp-server/test/*.test.mjs",
+    "test": "node --test mcp-server/test/*.test.mjs test/*.test.mjs",
     "mcp:start": "node mcp-server/src/cli.ts",
     "mcp:check": "node mcp-server/src/cli.ts --check",
-    "mcp:test": "node --test mcp-server/test/catalog.test.mjs"
+    "mcp:test": "node --test mcp-server/test/catalog.test.mjs",
+    "test:agents": "node --test test/agents.test.mjs",
+    "test:skills": "node --test test/skills-*.test.mjs"
   }
 }
