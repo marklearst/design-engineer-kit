@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "design-engineer-kit": {
+      "command": "node",
+      "args": [
+        "/path/to/design-engineer-kit/mcp-server/src/cli.ts"
+      ]
+    }
+  }
+}

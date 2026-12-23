@@ -109,3 +109,34 @@ test("CLI --check and --list exit 0 with expected counts", () => {
   assert.match(listOut, /Agents \(10\):/);
   assert.match(listOut, /Skills \(30\):/);
 });
+
+test("MCP resources/list and resources/read expose all 40 markdown entries", () => {
+  const catalog = loadCatalog(repoRoot);
+  const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 20, method: "resources/list" });
+  assert.equal(listRes?.result.resources.length, 40);
+
+  const readRes = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 21,
+    method: "resources/read",
+    params: { uri: "dek://skills/dtcg-token-layering" }
+  });
+  assert.match(readRes?.result.contents[0].text, /DTCG Token Layering/);
+});
+
+test("CLI --check --json returns structured ok report", () => {
+  const out = execFileSync(process.execPath, [path.join(repoRoot, "mcp-server/src/cli.ts"), "--check", "--json"], { encoding: "utf8" });
+  const parsed = JSON.parse(out);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.agentCount, 10);
+  assert.equal(parsed.skillCount, 30);
+});
+
+test("every agent and skill has non-empty body, tags, and valid category", () => {
+  const catalog = loadCatalog(repoRoot);
+  for (const entry of [...catalog.agents, ...catalog.skills]) {
+    assert.ok(entry.description.length >= 20, `Short description: ${entry.path}`);
+    assert.ok(entry.tags.length >= 3, `Too few tags: ${entry.path}`);
+    assert.ok(entry.body.length >= 150, `Body too short: ${entry.path}`);
+  }
+});

@@ -16,7 +16,7 @@ export interface JsonRpcResponse {
 
 export const SERVER_INFO = {
   name: "design-engineer-kit",
-  version: "0.4.0"
+  version: "1.0.0"
 };
 
 export const TOOL_DEFINITIONS = [
@@ -81,11 +81,46 @@ export function handleRequest(catalog: Catalog, req: JsonRpcRequest): JsonRpcRes
     return createSuccess(req.id, {
       protocolVersion: "2024-11-05",
       serverInfo: SERVER_INFO,
-      capabilities: { tools: {} }
+      capabilities: { tools: {}, resources: {} }
     });
   }
   if (req.method === "ping") return createSuccess(req.id, {});
   if (req.method === "tools/list") return createSuccess(req.id, { tools: TOOL_DEFINITIONS });
+
+  if (req.method === "resources/list") {
+    const resources = [
+      ...catalog.agents.map((a) => ({
+        uri: `dek://agents/${a.id}`,
+        name: a.name,
+        description: a.description,
+        mimeType: "text/markdown"
+      })),
+      ...catalog.skills.map((s) => ({
+        uri: `dek://skills/${s.id}`,
+        name: s.name,
+        description: s.description,
+        mimeType: "text/markdown"
+      }))
+    ];
+    return createSuccess(req.id, { resources });
+  }
+
+  if (req.method === "resources/read") {
+    const uri = String(req.params?.uri ?? "");
+    const agentMatch = /^dek:\/\/agents\/([^/]+)$/.exec(uri);
+    if (agentMatch) {
+      const entry = getEntryById(catalog.agents, agentMatch[1]);
+      if (!entry) return createError(req.id, -32602, `Unknown agent resource: ${uri}`);
+      return createSuccess(req.id, { contents: [{ uri, mimeType: "text/markdown", text: entry.body }] });
+    }
+    const skillMatch = /^dek:\/\/skills\/([^/]+)$/.exec(uri);
+    if (skillMatch) {
+      const entry = getEntryById(catalog.skills, skillMatch[1]);
+      if (!entry) return createError(req.id, -32602, `Unknown skill resource: ${uri}`);
+      return createSuccess(req.id, { contents: [{ uri, mimeType: "text/markdown", text: entry.body }] });
+    }
+    return createError(req.id, -32602, `Invalid resource URI: ${uri}`);
+  }
 
   if (req.method === "tools/call") {
     const name = String(req.params?.name ?? "");

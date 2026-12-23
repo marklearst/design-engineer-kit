@@ -133,3 +133,104 @@ test("search returns zero hits for terms that match nothing", () => {
   assert.deepEqual(res.hits, []);
 });
 
+test("stdio server answers NDJSON and Content-Length requests with matching framing", () => {
+  const ndjson = runCli([], '{"jsonrpc":"2.0","id":80,"method":"tools/list"}\n');
+  assert.equal(ndjson.status, 0);
+  const ndLines = ndjson.stdout.trim().split("\n");
+  assert.equal(ndLines.length, 1);
+  assert.equal(JSON.parse(ndLines[0]).result.tools.length, 6);
+
+  const payload = JSON.stringify({ jsonrpc: "2.0", id: 81, method: "initialize" });
+  const framed = `Content-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`;
+  const cl = runCli([], framed);
+  assert.equal(cl.status, 0);
+  assert.match(cl.stdout, /^Content-Length: \d+\r\n\r\n/);
+  const parsed = extractFrames(cl.stdout);
+  assert.equal(parsed.frames[0].framing, "content-length");
+  assert.equal(JSON.parse(parsed.frames[0].payload).result.serverInfo.name, "design-engineer-kit");
+});
+
+test("stdio server returns -32700 parse errors for malformed JSON", () => {
+  const res = runCli([], "not json\n");
+  const parsed = JSON.parse(res.stdout.trim());
+  assert.equal(parsed.error.code, -32700);
+  assert.equal(parsed.id, null);
+});
+
+test("extractFrames keeps partial frames in rest until the full payload arrives", () => {
+  const msg = { jsonrpc: "2.0", id: 90, result: { ok: true } };
+  const framed = encodeFrame(msg, "content-length");
+  const partial = extractFrames(framed.slice(0, framed.length - 5));
+  assert.equal(partial.frames.length, 0);
+  assert.equal(partial.rest, framed.slice(0, framed.length - 5));
+
+  const two = extractFrames(encodeFrame(msg, "ndjson") + '{"jsonrpc":"2.0","id":91');
+  assert.equal(two.frames.length, 1);
+  assert.equal(two.rest, '{"jsonrpc":"2.0","id":91');
+});
+
+test("CLI --list and --search expose every agent and skill", () => {
+  const list = runCli(["--list"]);
+  assert.equal(list.status, 0);
+  const agentLines = list.stdout.split("\n").filter((l) => /^\s+- /.test(l));
+  assert.equal(agentLines.length, 40);
+
+  const search = runCli(["--search", "SPRING"]);
+  assert.equal(search.status, 0);
+  assert.match(search.stdout.split("\n")[0], /^\[skill\] spring-physics-calibration/);
+
+  const empty = runCli(["--search", ""]);
+  assert.equal(empty.status, 0);
+  assert.equal(empty.stdout.trim(), "");
+});
+test("resources/read rejects unknown resource URIs with -32602", () => {
+  const unknownSkill = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 50,
+    method: "resources/read",
+    params: { uri: "dek://skills/does-not-exist" }
+  });
+  assert.equal(unknownSkill.error.code, -32602);
+  assert.match(unknownSkill.error.message, /Unknown skill resource/);
+
+  const unknownAgent = handleRequest(catalog, {
+    jsonrpc: "2.0",
+    id: 51,
+    method: "resources/read",
+    params: { uri: "dek://agents/does-not-exist" }
+  });
+  assert.equal(unknownAgent.error.code, -32602);
+  assert.match(unknownAgent.error.message, /Unknown agent resource/);
+});
+
+test("resources/read rejects malformed, foreign, and missing URIs with -32602", () => {
+  for (const params of [{ uri: "file:///etc/passwd" }, { uri: "dek://skills/" }, { uri: "dek://tokens/x" }, {}]) {
+    const res = handleRequest(catalog, { jsonrpc: "2.0", id: 52, method: "resources/read", params });
+    assert.equal(res.error?.code, -32602, `expected -32602 for ${JSON.stringify(params)}`);
+  }
+});
+
+test("resources/read returns markdown for every listed resource", () => {
+  const list = handleRequest(catalog, { jsonrpc: "2.0", id: 53, method: "resources/list" }).result.resources;
+  assert.equal(list.length, 40);
+  for (const resource of list) {
+    assert.match(resource.uri, /^dek:\/\/(agents|skills)\/[a-z0-9-]+$/);
+    assert.equal(resource.mimeType, "text/markdown");
+    const read = handleRequest(catalog, { jsonrpc: "2.0", id: 54, method: "resources/read", params: { uri: resource.uri } });
+    assert.equal(read.result.contents[0].uri, resource.uri);
+    assert.ok(read.result.contents[0].text.length > 100, `${resource.uri}: resource body too short`);
+  }
+});
+
+test("CLI --check --json prints the validation report contract and exits 0", () => {
+  const res = runCli(["--check", "--json"]);
+  assert.equal(res.status, 0, res.stderr);
+  const report = JSON.parse(res.stdout);
+  assert.deepEqual(Object.keys(report).sort(), ["agentCount", "errors", "ok", "skillCount"]);
+  assert.equal(report.ok, true);
+  assert.equal(report.agentCount, 10);
+  assert.equal(report.skillCount, 30);
+  assert.deepEqual(report.errors, []);
+  assert.equal(res.stderr, "");
+});
+

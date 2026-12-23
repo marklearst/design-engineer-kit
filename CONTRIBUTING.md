@@ -20,3 +20,9 @@ Keep each skill focused on one repeatable engineering job with rules, examples, 
 
 ## Validation
 Run `npm run check` and `npm test` before committing any catalog or manifest change.
+
+## Detailed guides
+
+- [Authoring specialist agents](docs/AUTHORING_AGENTS.md)
+- [Authoring skills](docs/AUTHORING_SKILLS.md)
+- [Architecture](docs/ARCHITECTURE.md)
