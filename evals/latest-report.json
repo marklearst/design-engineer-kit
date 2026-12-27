@@ -1,0 +1,211 @@
+{
+  "suite": "design-engineer-kit-evals",
+  "version": "2.0.0",
+  "mode": "deterministic",
+  "totalCases": 20,
+  "passedCases": 20,
+  "failedCases": 0,
+  "passRate": 100,
+  "threshold": 100,
+  "ok": true,
+  "categories": [
+    {
+      "category": "motion-physics",
+      "passed": 4,
+      "total": 4,
+      "passRate": 100,
+      "avgDurationMs": 0.93
+    },
+    {
+      "category": "optical-craft",
+      "passed": 4,
+      "total": 4,
+      "passRate": 100,
+      "avgDurationMs": 0.67
+    },
+    {
+      "category": "anti-slop",
+      "passed": 4,
+      "total": 4,
+      "passRate": 100,
+      "avgDurationMs": 0.22
+    },
+    {
+      "category": "a11y-contrast",
+      "passed": 4,
+      "total": 4,
+      "passRate": 100,
+      "avgDurationMs": 0.27
+    },
+    {
+      "category": "interaction-specs",
+      "passed": 4,
+      "total": 4,
+      "passRate": 100,
+      "avgDurationMs": 0.04
+    }
+  ],
+  "results": [
+    {
+      "id": "motion-01-sluggish-layout-drawer",
+      "category": "motion-physics",
+      "title": "Flags sluggish layout-thrashing drawer without reduced-motion",
+      "passed": true,
+      "durationMs": 2.56,
+      "failures": []
+    },
+    {
+      "id": "motion-02-underdamped-bouncy-spring",
+      "category": "motion-physics",
+      "title": "Catches underdamped bouncy spring on utility popover",
+      "passed": true,
+      "durationMs": 0.96,
+      "failures": []
+    },
+    {
+      "id": "motion-03-crisp-interruptible-spring",
+      "category": "motion-physics",
+      "title": "Passes crisp compositor-only spring with reduced-motion parity",
+      "passed": true,
+      "durationMs": 0.09,
+      "failures": []
+    },
+    {
+      "id": "motion-04-micro-interaction-linear-lockout",
+      "category": "motion-physics",
+      "title": "Flags >200ms micro-interaction with linear spatial easing and input lockout",
+      "passed": true,
+      "durationMs": 0.12,
+      "failures": []
+    },
+    {
+      "id": "optical-01-mismatched-nested-radius",
+      "category": "optical-craft",
+      "title": "Flags non-concentric nested border radii (16px outer, 8px pad, 16px inner)",
+      "passed": true,
+      "durationMs": 1.69,
+      "failures": []
+    },
+    {
+      "id": "optical-02-clean-concentric-tabular-card",
+      "category": "optical-craft",
+      "title": "Passes concentric radius card with tabular numerals and readable measure",
+      "passed": true,
+      "durationMs": 0.76,
+      "failures": []
+    },
+    {
+      "id": "optical-03-wide-measure-missing-tabular",
+      "category": "optical-craft",
+      "title": "Catches 95ch prose measure and missing tabular-nums on revenue table",
+      "passed": true,
+      "durationMs": 0.06,
+      "failures": []
+    },
+    {
+      "id": "optical-04-tiny-touch-target-offgrid-spacing",
+      "category": "optical-craft",
+      "title": "Flags sub-24px WCAG touch target violation and odd off-grid pixel spacing",
+      "passed": true,
+      "durationMs": 0.16,
+      "failures": []
+    },
+    {
+      "id": "slop-01-neon-gradients-emoji-nested-cards",
+      "category": "anti-slop",
+      "title": "Flags competing gradients, neon glow, emoji bullets, and nested cards-in-cards",
+      "passed": true,
+      "durationMs": 0.66,
+      "failures": []
+    },
+    {
+      "id": "slop-02-stripped-focus-and-weak-muted",
+      "category": "anti-slop",
+      "title": "Catches stripped focus outline and low-opacity muted text",
+      "passed": true,
+      "durationMs": 0.08,
+      "failures": []
+    },
+    {
+      "id": "slop-03-restrained-editorial-surface",
+      "category": "anti-slop",
+      "title": "Passes restrained editorial card with focus-visible and single container boundary",
+      "passed": true,
+      "durationMs": 0.07,
+      "failures": []
+    },
+    {
+      "id": "slop-04-hover-scale-bounce",
+      "category": "anti-slop",
+      "title": "Flags gratuitous hover:scale-105 bounce on static feature card",
+      "passed": true,
+      "durationMs": 0.05,
+      "failures": []
+    },
+    {
+      "id": "a11y-01-dark-mode-high-contrast",
+      "category": "a11y-contrast",
+      "title": "Verifies WCAG AA/AAA and negative APCA Lc polarity on dark mode body copy",
+      "passed": true,
+      "durationMs": 0.7,
+      "failures": []
+    },
+    {
+      "id": "a11y-02-failing-muted-gray-on-white",
+      "category": "a11y-contrast",
+      "title": "Fails pale #94a3b8 body text on #ffffff under both WCAG AA and APCA",
+      "passed": true,
+      "durationMs": 0.08,
+      "failures": []
+    },
+    {
+      "id": "a11y-03-oklch-high-contrast-button",
+      "category": "a11y-contrast",
+      "title": "Parses OKLCH color inputs accurately for high-contrast primary button",
+      "passed": true,
+      "durationMs": 0.23,
+      "failures": []
+    },
+    {
+      "id": "a11y-04-dark-surface-elevation-collapse",
+      "category": "a11y-contrast",
+      "title": "Detects collapsed dark-mode surface elevation separation",
+      "passed": true,
+      "durationMs": 0.08,
+      "failures": []
+    },
+    {
+      "id": "spec-01-drawer-gesture-and-focus",
+      "category": "interaction-specs",
+      "title": "Drawer spec includes dragging state, Escape contract, and asymmetric faster exit",
+      "passed": true,
+      "durationMs": 0.08,
+      "failures": []
+    },
+    {
+      "id": "spec-02-command-palette-speed-and-combobox",
+      "category": "interaction-specs",
+      "title": "Command palette spec enforces <= 160ms enter and combobox keyboard keys",
+      "passed": true,
+      "durationMs": 0.03,
+      "failures": []
+    },
+    {
+      "id": "spec-03-optimistic-button-state-machine",
+      "category": "interaction-specs",
+      "title": "Optimistic button spec models idle, pressed, pending, success, and error rollback",
+      "passed": true,
+      "durationMs": 0.02,
+      "failures": []
+    },
+    {
+      "id": "spec-04-drag-reorder-keyboard-parity",
+      "category": "interaction-specs",
+      "title": "Drag-reorder spec includes keyboard Space/Enter, Arrow keys, and Escape cancel",
+      "passed": true,
+      "durationMs": 0.03,
+      "failures": []
+    }
+  ],
+  "llmJudgeNote": "LLM-as-judge skipped (set EVAL_MODEL + OPENAI_API_KEY or ANTHROPIC_API_KEY to enable live rubric grading)."
+}

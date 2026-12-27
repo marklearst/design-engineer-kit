@@ -138,7 +138,7 @@ test("stdio server answers NDJSON and Content-Length requests with matching fram
   assert.equal(ndjson.status, 0);
   const ndLines = ndjson.stdout.trim().split("\n");
   assert.equal(ndLines.length, 1);
-  assert.equal(JSON.parse(ndLines[0]).result.tools.length, 6);
+  assert.equal(JSON.parse(ndLines[0]).result.tools.length, 11);
 
   const payload = JSON.stringify({ jsonrpc: "2.0", id: 81, method: "initialize" });
   const framed = `Content-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`;
@@ -211,7 +211,8 @@ test("resources/read rejects malformed, foreign, and missing URIs with -32602", 
 });
 
 test("resources/read returns markdown for every listed resource", () => {
-  const list = handleRequest(catalog, { jsonrpc: "2.0", id: 53, method: "resources/list" }).result.resources;
+  const all = handleRequest(catalog, { jsonrpc: "2.0", id: 53, method: "resources/list" }).result.resources;
+  const list = all.filter((resource) => resource.uri.startsWith("dek://"));
   assert.equal(list.length, 40);
   for (const resource of list) {
     assert.match(resource.uri, /^dek:\/\/(agents|skills)\/[a-z0-9-]+$/);

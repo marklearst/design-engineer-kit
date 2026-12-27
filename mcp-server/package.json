@@ -1,8 +1,8 @@
 {
   "name": "@marklearst/design-engineer-kit-mcp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Zero-dependency TypeScript MCP server for Design Engineer Kit agents and skills.",
+  "description": "Zero-dependency TypeScript MCP server for Design Engineer Kit agents, skills, references, prompts, and static craft/motion/contrast analyzers.",
   "license": "MIT",
   "bin": {
     "design-engineer-kit-mcp": "./src/cli.ts"
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node ./src/cli.ts",
     "check": "node ./src/cli.ts --check",
-    "test": "node --test ./test/catalog.test.mjs"
+    "test": "node --test ./test/*.test.mjs"
   },
   "engines": {
     "node": ">=22.6.0"

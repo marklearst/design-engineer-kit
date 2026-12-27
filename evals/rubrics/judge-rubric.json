@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design Engineering LLM-as-Judge Rubric",
+  "version": "2.0.0",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Missing or incorrect — introduces craft regressions or ignores core constraints",
+      "1": "Superficial — generic advice without exact numbers, formulas, or concrete fixes",
+      "2": "Solid — accurate fixes covering most constraints with minor omissions",
+      "3": "Emil/Impeccable-grade — mathematically exact, restrained, compositor-safe, accessible, and immediately shippable"
+    }
+  },
+  "dimensions": [
+    {
+      "id": "craft_precision",
+      "name": "Optical Craft & Geometry Precision",
+      "weight": 0.25,
+      "criteria": "Verifies concentric radii (R_outer = R_inner + padding), 4px/8px spacing rhythm, 45–75ch prose measure, tabular-nums on dynamic figures, and layered hairline/shadow elevation."
+    },
+    {
+      "id": "motion_and_physics",
+      "name": "Motion Physics & Interruptibility",
+      "weight": 0.2,
+      "criteria": "Enforces duration ceilings (<= 200ms micro, <= 350ms overlay), compositor-only properties, calibrated spring damping ratio (zeta 0.75–1.0), enter/exit asymmetry, and prefers-reduced-motion."
+    },
+    {
+      "id": "accessibility_rigor",
+      "name": "Accessibility, APCA Contrast & Focus",
+      "weight": 0.2,
+      "criteria": "Checks both WCAG 2.2 AA and APCA Lc targets, :focus-visible rings, modal focus trap/restoration, roving tabindex, >= 44px touch targets, and live regions."
+    },
+    {
+      "id": "anti_slop_restraint",
+      "name": "Anti-Slop Visual Restraint",
+      "weight": 0.2,
+      "criteria": "Eliminates competing gradients, neon glows, emoji chrome, nested cards-in-cards, weak muted text, and hover scale bounce."
+    },
+    {
+      "id": "actionability",
+      "name": "Engineering Actionability",
+      "weight": 0.15,
+      "criteria": "Delivers concrete CSS/TSX patches, exact token values, and edge-case handling without generic filler prose."
+    }
+  ],
+  "outputSchema": {
+    "type": "object",
+    "required": ["scores", "overallScore", "passed", "summary"],
+    "properties": {
+      "scores": {
+        "type": "object",
+        "required": [
+          "craft_precision",
+          "motion_and_physics",
+          "accessibility_rigor",
+          "anti_slop_restraint",
+          "actionability"
+        ],
+        "properties": {
+          "craft_precision": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "motion_and_physics": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "accessibility_rigor": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "anti_slop_restraint": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "actionability": { "type": "integer", "minimum": 0, "maximum": 3 }
+        }
+      },
+      "overallScore": { "type": "number", "minimum": 0, "maximum": 3 },
+      "passed": { "type": "boolean" },
+      "summary": { "type": "string" }
+    }
+  }
+}

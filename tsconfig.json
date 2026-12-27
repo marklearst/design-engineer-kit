@@ -11,6 +11,7 @@
     "resolveJsonModule": true
   },
   "include": [
-    "mcp-server/src/**/*.ts"
+    "mcp-server/src/**/*.ts",
+    "evals/**/*.ts"
   ]
 }

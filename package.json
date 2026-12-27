@@ -1,9 +1,9 @@
 {
   "name": "@marklearst/design-engineer-kit",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Design Engineer specialist agents, skills, plugin manifests, and local MCP server.",
+  "description": "Design Engineer specialist agents, skills, canonical craft references, AI evals suite, and zero-dependency TypeScript MCP server.",
   "author": "Mark Learst",
   "license": "MIT",
   "engines": {
@@ -12,9 +12,11 @@
   "scripts": {
     "check": "node mcp-server/src/cli.ts --check",
     "test": "node --test mcp-server/test/*.test.mjs test/*.test.mjs",
+    "eval": "node evals/run.ts",
+    "eval:json": "node evals/run.ts --json",
     "mcp:start": "node mcp-server/src/cli.ts",
     "mcp:check": "node mcp-server/src/cli.ts --check",
-    "mcp:test": "node --test mcp-server/test/catalog.test.mjs",
+    "mcp:test": "node --test mcp-server/test/*.test.mjs",
     "test:agents": "node --test test/agents.test.mjs",
     "test:skills": "node --test test/skills-*.test.mjs"
   }

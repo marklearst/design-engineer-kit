@@ -21,3 +21,5 @@ jobs:
         run: npm run test:agents
       - name: Run skill category tests
         run: npm run test:skills
+      - name: Run deterministic AI evals
+        run: npm run eval

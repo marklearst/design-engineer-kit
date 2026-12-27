@@ -64,7 +64,7 @@ test("MCP JSON-RPC handlers serve initialize, tools/list, and tools/call", () =>
   assert.equal(initRes?.result.serverInfo.name, "design-engineer-kit");
 
   const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 2, method: "tools/list" });
-  assert.equal(listRes?.result.tools.length, 6);
+  assert.equal(listRes?.result.tools.length, 11);
 
   const agentsRes = handleRequest(catalog, {
     jsonrpc: "2.0",
@@ -113,7 +113,8 @@ test("CLI --check and --list exit 0 with expected counts", () => {
 test("MCP resources/list and resources/read expose all 40 markdown entries", () => {
   const catalog = loadCatalog(repoRoot);
   const listRes = handleRequest(catalog, { jsonrpc: "2.0", id: 20, method: "resources/list" });
-  assert.equal(listRes?.result.resources.length, 40);
+  const dekResources = listRes?.result.resources.filter((r) => r.uri.startsWith("dek://"));
+  assert.equal(dekResources.length, 40);
 
   const readRes = handleRequest(catalog, {
     jsonrpc: "2.0",
